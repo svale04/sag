@@ -33,16 +33,16 @@ class Phone:
 
     def create(self):
         self.page.goto(self.url)
-        self.gate()
         self.page.click('#hNew')
+        self.gate()
         self.ident()
         self.page.wait_for_function('() => window.__SAH.V.pub && window.__SAH.V.pub.ph === "lobby"', timeout=10000)
         return self.st()['room']
 
     def join(self, room):
         self.page.goto(self.url + '#gioca-' + room)
-        self.gate()
         self.page.click('#hJoin')
+        self.gate()
         self.ident()
         self.page.wait_for_function('() => window.__SAH.V.pub', timeout=20000)
 

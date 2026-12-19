@@ -30,6 +30,15 @@
 .face .horns{left:4%;top:-11%;width:72%;height:auto;transform:rotate(-6deg);z-index:3}
 .face .flip{transform:scaleX(-1)}
 .duo{height:min(230px,28vh)}
+/* home: sta tutta in uno schermo, niente scroll */
+.home{height:100vh;height:100dvh;min-height:0;overflow:hidden;gap:min(10px,1.2vh)}
+.home .title{margin-top:min(26px,2.4vh)}
+.home .t1{font-size:min(17vw,82px,8.2vh)}.home .t2{font-size:min(9.4vw,46px,4.6vh)}.home .t3{font-size:min(10.2vw,50px,5vh)}
+.home .tag{margin-top:0;font-size:min(1rem,2.1vh)}
+.home .duo{flex:1 1 0;height:auto;min-height:60px;max-height:260px;width:auto;aspect-ratio:6/5;max-width:min(300px,76vw);margin:min(16px,1.6vh) auto 0}
+.home .bubble{font-size:min(.95rem,1.9vh)}
+.home .foot{gap:min(10px,1.2vh)}
+.home .btn.big{min-height:min(64px,7.2vh)}
 .ver{display:block}
 .gatep{display:grid;gap:10px;text-align:center;justify-items:center}
 .gatep .b18{font:900 3.4rem/1 var(--disp);color:#fff;background:var(--red);border:4px solid #141414;border-radius:50%;width:118px;height:118px;display:grid;place-items:center;box-shadow:6px 6px 0 var(--k);transform:rotate(-8deg)}
@@ -214,7 +223,7 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.9c";
+const VERSION = "2026.12.19.9d";
 const CACHE = "sah-v2";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
@@ -396,10 +405,10 @@ function vHome(){
     <p class="tag">Il gioco che ti costa amici, dignità e un tavolo prenotato da Redaca.</p>
     ${faces()}
     <div class="foot">
-      ${room ? `<button class="btn pri big" id="hJoin">Entra 😈</button>` : ''}
+      ${room ? `<button class="btn pri big" id="hJoin">Entra nella stanza 😈</button>` : ''}
       ${hs && hs.G ? `<button class="btn ${room ? '' : 'pri'} big" id="hResume">Riprendi la tua stanza</button>` : ''}
       ${!room && last && LS.get('me.' + last, null) ? `<button class="btn big" id="hBack">Rientra nella partita</button>` : ''}
-      <button class="btn ${room || (hs && hs.G) ? '' : 'pri'} big" id="hNew">${hs && hs.G ? 'Crea una stanza nuova' : 'Crea stanza'}</button>
+      ${room ? '' : `<button class="btn ${hs && hs.G ? '' : 'pri'} big" id="hNew">${hs && hs.G ? 'Crea una stanza nuova' : 'Crea stanza'}</button>`}
       <div class="links"><button class="linky" id="hHow">Come si gioca?</button><button class="linky" id="hTV">📺 Schermo grande</button></div>
       <small class="ver">18+ · senza filtri · v${VERSION}</small></div></section>`;
   $('#hSet').onclick = optSheet; $('#hHow').onclick = howTo; $('#hTV').onclick = () => { location.hash = '#tv'; tvStart(null) };
@@ -407,9 +416,8 @@ function vHome(){
   if (room) $('#hJoin').onclick = gate(() => LS.get('me.' + room, null) ? playerStart(room, null) : idSheet('Entra nella stanza', id => playerStart(room, id)));
   if ($('#hResume')) $('#hResume').onclick = gate(() => hostResume());
   if ($('#hBack')) $('#hBack').onclick = gate(() => playerStart(last, null));
-  $('#hNew').onclick = gate(async () => { if (hs && hs.G && !await ask('Creare una stanza nuova?', 'La stanza di prima si chiude e chi era dentro dovrà inquadrare il nuovo QR.', 'Crea')) return; if (hs && hs.G) await closeRoom(true); idSheet('Crea la stanza', id => hostCreate(id)) });
+  if ($('#hNew')) $('#hNew').onclick = gate(async () => { if (hs && hs.G && !await ask('Creare una stanza nuova?', 'La stanza di prima si chiude e chi era dentro dovrà inquadrare il nuovo QR.', 'Crea')) return; if (hs && hs.G) await closeRoom(true); idSheet('Crea la stanza', id => hostCreate(id)) });
   setTimeout(() => UI.checkVersion(VERSION, CACHE, CORE), 1500);
-  if (!LS.get('adult', false)) setTimeout(() => !sheetOpen() && ageGate(null), 300);
 }
 function ageGate(then){ openSheet(`<div class="gatep"><div class="b18">18+</div><h3>Solo per anime già dannate</h3><p><b>Nessuno ne esce pulito.</b> Morte, sesso, parenti, dittatori e la compagnia al completo, senza filtri.</p><p><small>Se ti offendi facilmente, chiudi ora. Altrimenti, benvenuto all'inferno.</small></p></div>
   <div class="acts"><button class="btn" id="agNo">Torno a messa 😇</button><button class="btn pri" id="agOk">Ho 18 anni, entro 😈</button></div>`, sh => {
