@@ -223,7 +223,7 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.9d";
+const VERSION = "2026.12.19.9e";
 const CACHE = "sah-v2";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
@@ -331,6 +331,7 @@ let hostKey = null, lastHS = -1, lastHR = null;
 async function playerMsg(id, ob){
   if (id !== 'h') return;
   if (!ob) return;
+  V.hostSeen = nowMs();
   if (ob.closed) { toast('La stanza è stata chiusa'); return leaveRoom(true) }
   if (ob.r === lastHR && ob.s <= lastHS) return; lastHS = ob.s; lastHR = ob.r;
   if (ob.hk) hostKey = Box.shared(ME.keys, ob.hk, ME.room);
@@ -612,14 +613,29 @@ function vEnd(){
 function rankHTML(){ const pv = V.pub, me = myId(), rows = pv.ps.filter(p => !p.l || p.sc).map(p => ({id: p.id, n: p.n, e: p.e, sc: p.sc})); if (pv.dv != null) rows.push({id: 'devil', n: 'IL DIAVOLO', e: '😈', sc: pv.dv});
   rows.sort((a, b) => b.sc - a.sc || a.n.localeCompare(b.n));
   return `<div class="rank">${rows.map((r, i) => `<div class="${r.id === me ? 'me' : ''}"><i>${i + 1}°</i><span class="e">${esc(r.e)}</span><b>${esc(r.n)}</b><u>💀 ${r.sc}</u></div>`).join('')}</div>` }
+/* ---------- controllo connessione: quali server rispondono e in quanto tempo ---------- */
+function netSheet(){
+  if (!link) return toast('Non sei in una stanza');
+  link.ping();
+  const draw = sh => { if (!sheetOpen() || !sh.querySelector('#nList')) return clearInterval(V.netT);
+    const st = link.status(), on = st.filter(x => x.on).length, ago = V.hostSeen ? Math.round((nowMs() - V.hostSeen) / 1000) : null;
+    sh.querySelector('#nSum').innerHTML = V.host
+      ? `<b>${on} server su ${st.length} collegati.</b> Il padrone di casa parla con tutti insieme: se uno cade, la partita continua sugli altri.`
+      : `<b>${on ? 'Collegato' : 'Non collegato'}.</b> Ogni telefono usa un server alla volta: se cade, passa da solo al successivo.${ago != null ? `<br><small>Ultimo segnale dal padrone di casa: ${ago < 3 ? 'adesso' : ago + ' s fa'}${ago > 45 ? ' ⚠️' : ''}</small>` : ''}`;
+    sh.querySelector('#nList').innerHTML = st.map(x => `<div class="crow"><b>${x.on ? '🟢' : x.used ? '🟡' : '⚪'} ${esc(x.name)}</b><span>${x.on ? (x.rtt != null ? x.rtt + ' ms' : '…') : x.used ? 'mi collego…' : V.host ? 'non raggiungibile' : 'di riserva'}</span></div>`).join('') };
+  openSheet(`<h3>📶 Connessione</h3><p id="nSum"></p><div id="nList"></div>
+    <div class="acts"><button class="btn" id="nRe">${V.host ? '🔄 Riprova' : '🔀 Cambia server'}</button><button class="btn pri" id="nOk">Chiudi</button></div>`, sh => {
+    draw(sh); clearInterval(V.netT); V.netT = setInterval(() => draw(sh), 1000);
+    sh.querySelector('#nOk').onclick = closeSheet;
+    sh.querySelector('#nRe').onclick = () => { link.reconnect(); setTimeout(() => link.ping(), 1500); toast(V.host ? 'Riprovo con tutti i server' : 'Passo a un altro server…') } }, () => clearInterval(V.netT)) }
 function rankSheet(){ openSheet(`<h3>Classifica 💀</h3><p><small>Si vince a ${V.pub.set.goal} anime${V.pub.set.rounds ? ` o dopo ${V.pub.set.rounds} round` : ''}.</small></p>${rankHTML()}<h4 class="sh4" style="margin:18px 0 10px;font:800 .8rem var(--disp);text-transform:uppercase;color:var(--red)">Frasi vincenti</h4>${histHTML()}<div class="acts"><button class="btn pri" id="rkOk">Chiudi</button></div>`, sh => sh.querySelector('#rkOk').onclick = closeSheet) }
 function menuSheet(){ const inGame = V.pub && V.pub.ph !== 'lobby';
   openSheet(`<h3>Menu</h3><div class="menu">
     ${inGame ? '<button class="btn" data-m="rank">💀 Classifica e frasi vincenti</button>' : ''}
-    <button class="btn" data-m="how">📖 Come si gioca</button><button class="btn" data-m="opt">⚙️ Tema, audio, vibrazione</button>
+    <button class="btn" data-m="net">📶 Connessione</button><button class="btn" data-m="how">📖 Come si gioca</button><button class="btn" data-m="opt">⚙️ Tema, audio, vibrazione</button>
     ${V.host ? `<button class="btn" data-m="cards">🔥 Carte del gruppo</button><button class="btn" data-m="tv">📺 Schermo grande</button>${inGame && V.pub.ph !== 'end' ? '<button class="btn" data-m="stop">🏁 Termina la partita ora</button>' : ''}<button class="btn" data-m="close">🚪 Chiudi la stanza</button>` : '<button class="btn" data-m="leave">🚪 Esci dalla partita</button>'}
     <button class="btn pri" data-m="x">Chiudi</button></div>`, sh => sh.onclick = async e => { const b = e.target.closest('[data-m]'); if (!b) return; const m = b.dataset.m; closeSheet();
-      if (m === 'rank') rankSheet(); if (m === 'how') howTo(); if (m === 'opt') optSheet(); if (m === 'cards') customSheet(); if (m === 'tv') tvSheet(); if (m === 'leave') askLeave();
+      if (m === 'rank') rankSheet(); if (m === 'net') netSheet(); if (m === 'how') howTo(); if (m === 'opt') optSheet(); if (m === 'cards') customSheet(); if (m === 'tv') tvSheet(); if (m === 'leave') askLeave();
       if (m === 'stop' && await ask('Terminare la partita?', 'Si va subito alla classifica finale.', 'Termina')) { H.G.phase = 'end'; hostChanged() }
       if (m === 'close' && await ask('Chiudere la stanza?', 'Tutti i telefoni escono e la partita finisce.', 'Chiudi')) closeRoom(false) }) }
 function customSheet(){ let tab = 'a';
@@ -640,6 +656,7 @@ function customSheet(){ let tab = 'a';
 function afterCustom(){ if (H) { rebuildLib(); hostChanged() } }
 function bindGame(){
   const m = $('#gMenu'); if (m) m.onclick = menuSheet;
+  const mid = document.querySelector('.gtop .mid'); if (mid) { mid.style.cursor = 'pointer'; mid.onclick = netSheet }
   const r = $('#gRank'); if (r) r.onclick = rankSheet;
   const rb = $('#rxb'); if (rb) rb.onclick = e => { const b = e.target.closest('[data-e]'); if (!b) return; vibrate(12); floatRx(b.dataset.e, P(myId())); V.rxSelf = (V.rxSelf || 0) + 1; intent({t: 'react', e: b.dataset.e}) };
 }
@@ -662,7 +679,8 @@ function fxDiff(){
   V.lastAnim = key + '|' + pv.ri;
 }
 function paintTimer(){ const tl = $('#tl'), pv = V.pub; if (!tl || !pv || !pv.tot) return; const left = Math.max(0, pv.left - (nowMs() - V.recvAt)); if (!pv.left) { tl.hidden = true; return } tl.querySelector('i').style.width = (100 * left / pv.tot) + '%'; tl.classList.toggle('low', left < 8000) }
-setInterval(() => { paintTimer(); const pv = V.pub;
+setInterval(() => { if (!V.host && link && V.pub && V.hostSeen && nowMs() - V.hostSeen > 60000 && !V.silentWarn) { V.silentWarn = 1; toast('📶 Il padrone di casa non risponde da un minuto: controlla la sua connessione') } if (V.hostSeen && nowMs() - V.hostSeen < 60000) V.silentWarn = 0;
+  paintTimer(); const pv = V.pub;
   if (V.opt && !V.host && pv && (pv.ph !== 'play' || V.opt.key !== V.selKey || P(myId()).pl)) { if (pv.ph !== 'play' || V.opt.key !== V.selKey || (V.priv && V.priv.my)) V.opt = null }
   else if (V.opt && !V.host && nowMs() - V.opt.at > 12000) { V.opt = null; toast('La giocata non è arrivata: riprova'); render() } if (pv && pv.ph === 'play' && pv.left) { const l = pv.left - (nowMs() - V.recvAt); if (l > 0 && l < 5500 && Math.ceil(l / 1000) !== V.lastTick) { V.lastTick = Math.ceil(l / 1000); SFX.tick(); if (!P(myId()).pl && pv.j !== myId()) vibrate(20) } } }, 250);
 

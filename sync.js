@@ -10,7 +10,8 @@
    che non deve vedere nessun altro, perché i messaggi MQTT sono pubblici. */
 (function(){
 const PREFIX = 'sag-v1';
-let BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+/* 5 broker pubblici gratuiti: il padrone di casa li usa tutti insieme, i telefoni uno alla volta con cambio automatico */
+let BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker-cn.emqx.io:8084/mqtt'];
 /* collaudo: ?brokers=ws://127.0.0.1:9101,ws://127.0.0.1:9102 */
 try { const q = new URLSearchParams(location.search).get('brokers'); if (q) BROKERS = q.split(',').filter(u => /^wss?:\/\//.test(u)) } catch (e) {}
 const MAXLEN = 240000;
@@ -25,8 +26,14 @@ function link(url, base, myTopic, will, getMine, onMsg, onState){
   const send = () => { const m = getMine(); if (c.connected && m) c.publish(myTopic, m, {retain: true, qos: 1}) };
   c.on('connect', () => { c.subscribe(base + '+', {qos: 1}); send(); onState() });
   ['reconnect', 'offline', 'close', 'error'].forEach(ev => c.on(ev, onState));
-  c.on('message', (t, buf) => { if (t !== myTopic) onMsg(url, t, buf.toString()) });
-  return {c, send, url};
+  const L = {c, send, url, rtt: null, pend: null, seen: 0};
+  /* controllo connessione: un messaggio di prova che torna indietro dal broker misura il tempo di risposta */
+  L.ping = () => { if (!c.connected) return; const id = '~p' + rid(8); L.pend = {id, t: performance.now()}; try { c.publish(base + id, '1', {qos: 0}) } catch (e) {} };
+  c.on('message', (t, buf) => { L.seen = Date.now(); const id = t.slice(base.length);
+    if (id[0] === '~') { if (L.pend && id === L.pend.id) { L.rtt = Math.round(performance.now() - L.pend.t); L.pend = null } return }
+    if (t !== myTopic) onMsg(url, t, buf.toString()) });
+  c.on('connect', () => setTimeout(L.ping, 300));
+  return L;
 }
 /* open({room|base, id, host, listenOnly, onMsg(id, obj|null), onNet(state)})
    host: si collega a tutti i broker insieme. Gli altri: al primo che risponde, poi al successivo se cade. */
@@ -48,13 +55,13 @@ function openRoom(o){
     push();
   } catch (e) { o.onNet && o.onNet('off') } })();
   const keep = setInterval(push, 20000);
-  return {publish(obj){ mine = obj; push() }, connected: () => up, brokers: () => ['room'],
+  return {publish(obj){ mine = obj; push() }, connected: () => up, brokers: () => ['room'], status: () => [{url: 'room', name: 'claude.ai', used: true, on: up, rtt: null}], ping(){}, reconnect(){},
     leave(clear){ closed = true; clearInterval(keep); try { if (r) { if (clear) r.presence({sah: null}).catch(() => {}); r.leave && r.leave() } } catch (e) {} }};
 }
 function open(o){
   if (!window.mqtt || window.claude) return openRoom(o);
   const base = (o.base || PREFIX + '/' + o.room.toLowerCase()) + '/', myTopic = base + o.id, last = new Map(), seen = new Map();
-  let mine = '', links = [], closed = false;
+  let mine = '', links = [], closed = false, nextBroker = null;
   const getMine = () => mine;
   const idOf = t => t.slice(base.length);
   const onMsg = (url, t, txt) => {
@@ -75,17 +82,21 @@ function open(o){
   else { let i = 0, gotAny = false; const origMsg = onMsg;
     const tryNext = () => { if (closed) return; links.forEach(l => { try { l.c.end(true) } catch (e) {} }); last.clear();
       const l = mk(BROKERS[i % BROKERS.length]); i++; links = [l]; gotAny = false;
-      l.c.on('message', () => { gotAny = true });
+      l.c.on('message', t => { if (!t.includes('/~')) gotAny = true });
       let okT = setTimeout(() => { if (!l.c.connected && links[0] === l) tryNext() }, 9000);
       l.c.on('connect', () => { clearTimeout(okT); setTimeout(() => { if (!gotAny && links[0] === l && !closed) tryNext() }, 7000) });
       l.c.on('offline', () => { clearTimeout(okT); okT = setTimeout(() => { if (!l.c.connected && links[0] === l) tryNext() }, 8000) }) };
-    void origMsg; tryNext() }
+    void origMsg; nextBroker = tryNext; tryNext() }
   const keep = setInterval(() => links.forEach(l => l.send()), 20000);
+  const pinger = setInterval(() => links.forEach(l => l.ping()), 15000);
   return {
     publish(obj){ mine = obj == null ? '' : JSON.stringify(obj); links.forEach(l => l.send()) },
+    status: () => BROKERS.map(u => { const l = links.find(x => x.url === u); return {url: u, name: u.replace(/^wss?:\/\//, '').replace(/[:/].*$/, ''), used: !!l, on: !!(l && l.c.connected), rtt: l && l.c.connected ? l.rtt : null} }),
+    ping(){ links.forEach(l => l.ping()) },
+    reconnect(){ if (o.host) links.forEach(l => { if (!l.c.connected) try { l.c.reconnect() } catch (e) {} }); else if (nextBroker) nextBroker() },
     connected: up,
     brokers: () => links.filter(l => l.c.connected).map(l => l.url),
-    leave(clear){ closed = true; clearInterval(keep); links.forEach(l => { try { if (clear && l.c.connected) l.c.publish(myTopic, '', {retain: true, qos: 1}); l.c.end() } catch (e) {} }); links = [] }
+    leave(clear){ closed = true; clearInterval(keep); clearInterval(pinger); links.forEach(l => { try { if (clear && l.c.connected) l.c.publish(myTopic, '', {retain: true, qos: 1}); l.c.end() } catch (e) {} }); links = [] }
   };
 }
 

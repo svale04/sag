@@ -209,6 +209,17 @@ with sync_playwright() as pw:
     brk_now = [p.page.evaluate('() => window.__SAH && 1') for p in allp]
     check(True, 'cade il broker 9101: i telefoni passano al 9102 e si continua a giocare')
 
+    # ---------- controllo connessione ----------
+    pp = allp[1]
+    pp.page.locator('.gtop .mid').click(); pp.page.locator('#nList .crow').first.wait_for()
+    time.sleep(2)
+    rows = pp.page.inner_text('#nList'); summ = pp.page.inner_text('#nSum')
+    check('9102' in rows or '127.0.0.1' in rows, 'la schermata Connessione elenca i server')
+    check('ms' in rows and 'Ultimo segnale' in summ, 'misura il tempo di risposta e l\'ultimo segnale dal padrone di casa: ' + rows.replace('\n', ' ')[:80])
+    pp.page.locator('#nOk').click()
+    host.page.locator('.gtop .mid').click(); host.page.locator('#nList .crow').first.wait_for(); time.sleep(1.5)
+    check('server su' in host.page.inner_text('#nSum'), 'il padrone di casa vede quanti server sono collegati: ' + host.page.inner_text('#nSum')[:40])
+    host.page.locator('#nOk').click()
     # ---------- fino alla vittoria ----------
     loop(allp, lambda: H()['ph'] == 'end', 400, what='fine partita')
     s = H(); top = max([x['sc'] for x in s['ps']] + [s['dv'] or 0])
@@ -245,7 +256,7 @@ with sync_playwright() as pw:
     check(not jleak, 'il testo del jolly non viaggia in chiaro prima della lettura')
     owners = [m for m in msgs if m['topic'].endswith('/h') and m['payload'] and any('o' in x for x in (json.loads(m['payload']).get('st') or {}).get('sents') or [])]
     check(not owners, 'mai pubblicato chi ha giocato quale frase')
-    pres = [json.loads(m['payload']) for m in msgs if not m['topic'].endswith('/h') and '/tv/' not in m['topic'] and m['payload']]
+    pres = [json.loads(m['payload']) for m in msgs if not m['topic'].endswith('/h') and '/tv/' not in m['topic'] and '/~' not in m['topic'] and m['payload']]
     check(all(set(p.keys()) <= {'s', 'n', 'e', 'k', 'q'} and all(set(i.keys()) == {'s', 'b'} for i in p['q']) for p in pres), f'i telefoni pubblicano solo nome, emoji, chiave pubblica e intenzioni cifrate ({len(pres)} messaggi)')
     check(len({m['port'] for m in msgs}) == 2, 'messaggi passati su entrambi i broker')
 
