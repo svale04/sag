@@ -17,9 +17,12 @@ Il gioco di carte per adulti a frasi da completare, **humor nero al 95%**. Ognun
 | `design.css`, `ui.js` | il design system preso da Mr. Svale (vedi `DESIGN.md`) |
 | `sync.js` | sincronizzazione MQTT (3 broker, retained QoS1, Last Will, stanza segreta) + cifratura WebCrypto |
 | `engine.js` | le regole, separate dalla grafica |
-| `cards.js` | **le carte**: una per riga, facili da modificare (441 domande, 1663 risposte) |
+| `cards.js` | **le carte**: una per riga, facili da modificare (546 domande, 2191 risposte) |
 | `tools/check_cards.js` | `node tools/check_cards.js` controlla numeri, doppioni e lunghezze |
 | `sw.js`, `manifest.webmanifest` | app installabile e apertura offline |
 
 ## Privacy dei messaggi
 I messaggi MQTT sono pubblici, quindi tutto ciò che è segreto è cifrato end-to-end (ECDH P-256 + AES-GCM) tra ogni telefono e il padrone di casa: la mano di ciascuno viaggia solo verso il suo telefono, le carte giocate e i jolly restano anonimi fino alla lettura, e nessun messaggio dice mai chi ha giocato quale frase.
+
+## Crediti
+Il pacchetto "🇺🇸 Ispirate all'originale" adatta in italiano carte di [Cards Against Humanity](https://www.cardsagainsthumanity.com/), distribuite con licenza [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/). Quella parte resta gratuita e con la stessa licenza.

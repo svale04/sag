@@ -1,12 +1,14 @@
 /* SVALE AGAINST HUMANITY — cards.js
-   Tutte le carte del gioco, scritte da zero. Una carta per riga: facile da modificare.
+   Tutte le carte del gioco. Una carta per riga: facile da modificare.
+   Il pacchetto "originale" adatta in italiano carte di Cards Against Humanity (CC BY-NC-SA 2.0,
+   cardsagainsthumanity.com): gratis, non commerciale, stessa licenza per quella parte.
    DOMANDE (nere): "____" è lo spazio vuoto, una o due volte. Massimo 20 parole.
    RISPOSTE (bianche): massimo 8 parole, minuscola iniziale (la maiuscola la mette il gioco),
    senza punto finale. Controllo: node tools/check_cards.js */
 (function(){
 const L = s => s.split("\n").map(x => x.trim()).filter(Boolean);
 window.SAH_CARDS = {
-packs: [{id: "compagnia", e: "👥", n: "La compagnia"}, {id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "hard", e: "🍆", n: "Hard, vietato ai preti"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "meme", e: "📱", n: "Brainrot e OnlyFans"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
+packs: [{id: "compagnia", e: "👥", n: "La compagnia"}, {id: "originale", e: "🇺🇸", n: "Ispirate all'originale"}, {id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "hard", e: "🍆", n: "Hard, vietato ai preti"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "meme", e: "📱", n: "Brainrot e OnlyFans"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
 q: {
 compagnia: L(`
 Al funerale di Alceste, Svale ha letto ad alta voce ____.
@@ -55,6 +57,113 @@ L'unico motivo per cui qualcuno va ancora da Redaca: ____.
 Il nuovo cocktail del Calmo si chiama ____.
 Prima il Calmo, poi il Ianus, poi ____: la serata perfetta secondo Christian.
 La serata al Ianus è finita con ____.
+`),
+originale: L(`
+____ + ____ = hipster.
+____: un segno inequivocabile del declino dell'umanità.
+____ succederebbe solo nei miei peggiori incubi.
+____? Ah sì, c'è un porno anche su quello.
+____? C'è un'app per quello.
+____: fantastico in teoria, un disastro nella pratica.
+____: è così che voglio morire.
+____: il modo migliore per ravvivare la vita sessuale.
+Recensione a una stella: "Mai più! Nel mio piatto ho trovato ____."
+Il 50% dei matrimoni finisce con ____.
+Una cena romantica a lume di candela non è completa senza ____.
+Un colloquio di lavoro inizia con una stretta di mano e finisce con ____.
+Dopo mesi di allenamento con ____, credo di essere pronto per ____.
+La compagnia aerea ha vietato ____ a bordo.
+La medicina alternativa ora sfrutta i poteri curativi di ____.
+E l'Oscar per ____ va a ____.
+Gli antropologi hanno scoperto una tribù primitiva che adora ____.
+Come buon proposito per l'anno nuovo, rinuncio a ____.
+Prima di ucciderla, signor Bond, devo mostrarle ____.
+Papà, perché la mamma piange? ____.
+Cara posta del cuore, ho problemi con ____ e mi serve un consiglio.
+Dottore, ha esagerato! Il corpo umano non regge così tanto ____!
+Non entrare in quel bagno. C'è ____ là dentro.
+Mentre facciamo sesso, mi piace pensare a ____.
+Finalmente! Un servizio che consegna ____ direttamente a casa tua.
+Consiglio sexy: quando lui ti chiede quella cosa, sorprendilo con ____.
+Hai problemi con ____? Prova ____!
+Benvenuti! Volete iniziare la serata con ____?
+Ciao Reddit! Sono ____. Chiedetemi qualsiasi cosa.
+Come ho perso la verginità? ____.
+Non so con che armi faremo la Terza guerra mondiale, ma la Quarta la faremo con ____.
+Bevo per dimenticare ____.
+Ho imparato a mie spese che non si consola un amico in lutto con ____.
+Non avevo mai capito davvero ____ finché non ho incontrato ____.
+Faccio una dieta detox: solo centrifugati di cavolo e ____.
+Non sono un medico, ma credo che lei soffra di ____.
+Scusi, prof, non ho fatto i compiti per colpa di ____.
+In un mondo devastato da ____, il nostro unico conforto è ____.
+In carcere, con 200 sigarette ti compri ____.
+A Roma si sussurra che il Vaticano abbia una stanza segreta dedicata a ____.
+Nel settimo girone dell'inferno, i dannati devono sopportare ____ per l'eternità.
+Invece del carbone, la Befana ora porta ai bambini cattivi ____.
+Non è ____ a rovinare una coppia, è ____.
+Una volta sola vorrei sentirti dire: "Grazie, mamma. Grazie per ____."
+Ragazzi, non mi serve la droga per sballarmi. Mi sballo con ____.
+La vita dei cavernicoli era dura prima di ____.
+Forse ci è nata così. Forse è ____.
+I soldi non comprano l'amore, ma comprano ____.
+Il mio piano per conquistare il mondo comincia con ____.
+Prossimamente in libreria: Harry Potter e la camera di ____.
+Nessuno si aspetta l'Inquisizione spagnola! Le nostre armi sono paura, sorpresa e ____.
+Si dice che il piatto preferito del dittatore sia ____ ripieno di ____.
+La scienza non spiegherà mai ____.
+Passo 1: ____. Passo 2: ____. Passo 3: profitto.
+Sì, ho ucciso ____. Come, chiedi? ____.
+L'appuntamento al buio andava malissimo, poi abbiamo scoperto la passione comune per ____.
+La gita scolastica è stata rovinata da ____.
+I quattro cavalieri dell'Apocalisse: Pestilenza, Guerra, Carestia e ____.
+Il segreto di un matrimonio duraturo: comunicazione, comunicazione e ____.
+Trenitalia si scusa per il ritardo dovuto a ____.
+Il tema del prossimo Eurovision: "Noi siamo ____".
+Dicevano che eravamo pazzi, che non si poteva mettere ____ dentro ____. Si sbagliavano.
+Il mondo non finirà con un botto, ma con ____.
+Vi parla il comandante. Prepararsi per ____.
+Stasera in TV: "Aiuto! Mio figlio è ____!"
+Ultim'ora: quello che non sapete su ____ potrebbe uccidervi.
+Ragazzi, l'idea è stata mia, ma ho seri dubbi su ____.
+Scusate, signori, ho un appuntamento con ____.
+A cosa rinuncio per la Quaresima? ____.
+Cosa mi nascondono i miei genitori? ____.
+Cosa ha fatto finire l'orgia di colpo? ____.
+Cosa ho riportato da Amsterdam? ____.
+Di cosa sanno i vecchi? ____.
+Cosa ha fatto finire la mia ultima relazione? ____.
+Cosa migliora con l'età? ____.
+Cosa mi fa scoreggiare senza controllo? ____.
+Cosa ha reso la vita difficile nel campo nudisti? ____.
+Cosa ha lasciato questa macchia sul divano? ____.
+Cosa ha reso così imbarazzante il mio primo bacio? ____.
+Cosa rende la vita degna di essere vissuta? ____.
+Cosa non manca mai di animare una festa? ____.
+Cosa ti fa rimorchiare sempre? ____.
+Cosa troverebbe la nonna inquietante, ma stranamente adorabile? ____.
+Qual è il mio superpotere segreto? ____.
+Cos'è questo odore? ____.
+Cos'è questo rumore? ____.
+Qual è la nuova dieta di moda? ____.
+Qual è la nuova sorpresa dell'Happy Meal? ____.
+Di cosa c'è un sacco in paradiso? ____.
+Quando sarò miliardario, erigerò una statua di venti metri a ____.
+Quando sarò Presidente del Consiglio, creerò il Ministero di ____.
+Quando ero sotto acido, ____ si è trasformato in ____.
+Quando sono in bagno, mi piace pensare a ____.
+Il faraone non cedeva, così Mosè invocò la piaga di ____.
+In fondo, ____ è solo ____.
+Perché sono appiccicoso? ____.
+Perché non riesco a dormire la notte? ____.
+Perché mi fa male dappertutto? ____.
+Con abbastanza tempo e pressione, ____ diventa ____.
+Il tuo nulla osta di sicurezza è sospeso per il tuo passato vergognoso con ____.
+Nella vecchia fattoria, ia ia o, c'era ____.
+Solo tu puoi prevenire ____.
+I topi da laboratorio escono dal labirinto il 50% più veloci dopo ____.
+Grazie a Dio esistono l'alcol e ____.
+Questa è la chiesa, questo è il campanile, apri le porte e c'è ____.
 `),
 classico: L(`
 Al mio funerale voglio solo ____.
@@ -625,6 +734,536 @@ la serata da Redaca che nessuno ricorda
 il cocktail da Redaca che sa di rimpianto
 il dopo-Ianus col panzerotto
 il tavolo prenotato da Redaca per pietà
+`),
+originale: L(`
+postare su X
+(sto facendo gli esercizi di Kegel adesso)
+50 mg di Zoloft al giorno
+50.000 volt dritti sui capezzoli
+un etto di eroina nera
+un sacchetto di fagioli magici
+una colazione equilibrata
+una palla di cerume, sperma e unghie
+un gran polverone per niente
+un uccello che caga stronzi umani
+uno schiaffo a mano aperta
+un buco del culo sbiancato
+un tumore al cervello
+un secchio di teste di pesce
+una carezza sull'interno coscia
+un cammello dei cartoni che fuma beato
+un gatto... con le mani
+una panca da sculacciate in ciliegio
+un frigo portatile pieno di organi
+una crocifissione
+un koala tenerissimo, ma con la clamidia
+un raggio della morte
+una connessione internet decente, cazzo
+un preservativo difettoso
+una festa di compleanno deludente
+un falco con il cappuccio in testa
+una scorreggia vaginale
+una scorreggia che sveglia i giganti
+un pelato grasso di internet
+una Fleshlight
+una boccaccia
+una tonnellata di mandorle, cazzo
+un'antilope piena d'aria
+una bella annusata
+un gorilla bello forte
+un filo di sperma che brilla al sole
+un macchiato di soia senza zucchero, grande
+un'orda di vichinghi
+un disastro ambulante
+un'intera vita di tristezza
+un tornado di fuoco, letteralmente
+un bambino fissato con i dinosauri
+il pubblico in studio
+un tenore di vita bassissimo
+una mucca pazza
+un uomo sull'orlo dell'orgasmo
+una danza di corteggiamento
+un micropene
+un maialino con impermeabile e stivaletti
+un uomo di mezza età sui pattini
+un minuto di silenzio
+una scimmia che fuma il sigaro
+una donna molto più giovane
+un omicidio efferato
+un Tamagotchi trascurato
+una bella tazza di tè
+un ananas con la clamidia
+una sega triste
+un'insalata per uomini fatta di metallo
+una sorpresa salata
+una festa della salsiccia
+un assolo di sassofono
+uno squalo!
+un dio triste con i capezzoli sporchi
+una piramide di teste mozzate
+un cappello molto figo
+un pelo pubico vagante
+un fucile ad acqua pieno di piscio
+un'esplosione termonucleare
+mille scozzesi che alzano il kilt insieme
+un paradosso temporale
+un cavallino minuscolo
+una tribù di guerriere
+una rete di bugie
+un mulino a vento pieno di cadaveri
+una tartaruga che morde la punta del pene
+un assorbente appena usato
+un intero panetto di burro
+un burrito piccante a colazione
+l'astinenza
+accettare le cose come stanno
+drogarsi il drink da solo per sbaglio
+l'ascolto attivo
+rubare davvero le caramelle a un bambino
+fregarsene, una volta tanto
+le perle anali
+annunciare che sto per venire
+l'ennesimo film di vampiri
+l'autocannibalismo
+il deodorante che sa di adolescente
+palle, palle grosse, palle enormi
+essere un adulto pieno di impegni importanti
+essere stronzo con i bambini
+essere un dinosauro
+essere una bestia che nessuno può amare
+essere un fottuto stregone
+saper parlare con gli elefanti
+andare a fuoco
+essere ricco
+essere favoloso
+tartarughe d'assalto con l'alito acido
+sangue, fatica, lacrime e sudore
+le caccole
+riempire la casa di trappole contro i ladri
+tre peni intrecciati come una liquirizia
+mettersi a cantare e ballare all'improvviso
+la Brexit
+il portaspazzolino adatto al mio stile
+tonno in scatola con extra delfino
+proporre una cosa a tre con nonchalance
+le catapulte
+i centauri
+le motoseghe al posto delle mani
+il carisma
+sesso anale sbarazzino
+le armi chimiche
+i bambini al guinzaglio
+la cavalleria
+pezzi di autostoppista morto
+la faccia tosta
+bastonare i cuccioli di foca
+il Cazzosauro, il dinosauro più arrapato
+i combattimenti tra galli
+l'università
+una sicurezza di sé del tutto ingiustificata
+nascondere un'erezione
+il sesso consensuale
+i consulenti aziendali
+il Cookie Monster che divora le ostie
+la riabilitazione ordinata dal giudice
+coprirmi di parmigiano perché sono una pizza
+debiti paralizzanti
+la metanfetamina
+le coccole
+gli operatori del servizio clienti
+potenziamenti cibernetici
+i problemi con papà
+la carta di credito di papà
+forze oscure fuori dal nostro controllo
+Darth Vader
+uccelli morti dappertutto
+genitori morti
+le dighe dentali
+negare il sesso per giocare ai videogiochi
+distruggere le prove
+le foto del pisello
+cenare con le sagome del cast di Friends
+pannolini sporchi
+fare sesso nei parcheggi mentre altri guardano
+farlo nel culo
+fare la cosa giusta
+la pizza dolce agli Oreo
+i doppi arcobaleni
+coglioni con l'iPhone
+bere da solo
+bere dal water e mangiare spazzatura
+far cadere un lampadario sui nemici
+i druidi
+i cerchi di tamburi
+i conati a vuoto
+morire e risorgere miracolosamente
+morire di dissenteria
+morire
+mangiare un po' troppa lampada
+l'ecstasy
+le mutande commestibili
+l'elettricità
+le cellule staminali embrionali
+emergere dal mare e devastare Tokyo
+le emozioni
+la disfunzione erettile
+stabilire la propria dominanza
+l'eterna figaggine
+esattamente quello che ti aspetti
+Excalibur
+scambiarsi convenevoli
+gli esistenzialisti
+aspettare un rutto e vomitare per terra
+spiegare come funziona la vagina
+le esplosioni
+jeans attillatissimi
+svanire nel nulla
+le guarigioni per fede
+le tette finte
+la carestia
+scoreggiare e andarsene
+la paura stessa
+la cacca infuocata
+il ditalino
+riempire mio figlio di spaghetti
+un'alluvione improvvisa
+i preservativi aromatizzati
+i batteri mangiacarne
+gli uccelli che non volano
+i serpenti volanti del sesso
+il prepuzio
+la mascolinità fragile
+i campioni omaggio
+l'attrito
+il fuoco amico
+gli amici che si mangiano tutti gli snack
+amici con benefici
+il nudo integrale
+rime da paura
+Gandalf
+Gengis Khan
+i piercing ai genitali
+una vera connessione umana
+il porno tedesco nelle segrete
+farsi schiacciare da un distributore automatico
+farsi venire addosso
+ubriacarsi di collutorio
+un brutto incidente d'auto
+sposarsi, fare figli, andare in pensione, morire
+rimanere incinta di nuovo
+sballarsi forte
+arrabbiarsi così tanto da farselo venire duro
+i fantasmi
+dare il 110%
+partorire l'Anticristo
+i combattimenti tra gladiatori
+le docce dorate
+le capre che mangiano lattine
+i goblin
+Dio
+un giorno intero senza masturbarsi
+annusare le ascelle della gente
+il riscaldamento globale
+la nonna
+la pelata del nonno
+profanare le tombe
+tirare fuori le palle
+gli uomini che non richiamano
+mezzo chilo di eroina purissima
+preliminari fatti a metà
+fanfiction erotica su Harry Potter
+avere un pene
+avere due ani al posto degli occhi
+sogni grandi e nessun modo per realizzarli
+fare sesso per la prima volta
+fare sesso mentre il cane guarda
+orfani commoventi
+l'eroina
+le iniezioni di ormoni
+gli incidenti con la depilazione laser
+la carne di cavallo
+le cure palliative
+il formaggio fuso
+la gente figa
+quanto è bello stare sotto funghi
+quanta erba ci compri con venti euro
+sniffare vernice spray
+bicipiti enormi
+"incidenti" di caccia
+inseguire una forma di formaggio giù dalla collina
+ferire chi mi è più vicino
+sono amico di tuo padre su Facebook
+l'impotenza
+jodel inappropriati
+il disegno intelligente
+sogni insopportabilmente vividi
+invadere la Polonia
+la sindrome dell'intestino irritabile
+gli italiani
+giudicare tutti
+i piloti kamikaze
+le palline di Kegel
+le crocchette per cani
+baciare la nonna e staccarle la spina
+le mine antiuomo
+deporre un uovo
+un messaggio in segreteria imbarazzante
+la lebbra
+lasciarsi andare
+salire di livello
+leccare le cose per dire che sono tue
+ascoltare i suoi problemi senza risolverli
+mangiare merda, letteralmente
+vivere in un bidone della spazzatura
+fantasie sui boscaioli
+la carne d'uomo
+il mansplaining
+un sacco di pipistrelli
+una siccità devastante
+la masturbazione
+il tempo per me
+i meme
+uomini che parlano dei loro sentimenti
+la rabbia mestruale
+la mamma
+l'ambiguità morale
+più cazzo di elefante del previsto
+l'herpes
+Mastro Lindo, proprio dietro di te
+ferite multiple da taglio
+uccidere i nostri genitori
+la distruzione mutua assicurata
+le mie palle sulla tua faccia
+mio marito, quel traditore figlio di puttana
+la mia collezione di sex toy giapponesi
+la mia ex moglie
+mio padre, morto quando avevo sette anni
+il mio primo bacio
+i miei genitali
+il mio reggiseno buono
+i miei demoni interiori
+la mia piccola erezione
+il mio machete
+il mio amico Ciccio
+la mia anima
+il mio autista Uber, Pavel
+la mia faccia brutta e il caratteraccio
+nachos per tutto il tavolo
+il telegiornale nudo
+l'allungamento naturale del pene
+la selezione naturale
+i nazisti
+la necrofilia
+la musica new age
+le polluzioni notturne
+starnutire senza coprirsi la bocca
+non ricambiare il sesso orale
+non vaccinare i figli perché sono stupido
+girare senza pantaloni
+nient'altro che sabbia
+niente, assolutamente niente
+i nunchaku
+la permanenza dell'oggetto
+puzza di vecchio
+musica di sottofondo minacciosa
+una tetta di fuori
+mille miliardi di dollari
+gli Umpa Lumpa
+i pollici opponibili
+un robot che si fa una lavastoviglie
+il nostro primo Presidente scimpanzé
+la sovracompensazione
+lecca-lecca giganti
+sesso tra panda
+aprire le acque del Mar Rosso
+i guastafeste
+espellere un calcolo renale
+la passivo-aggressività
+post-it passivo-aggressivi
+farsela un po' addosso
+l'alito che sa di pene
+l'invidia del pene
+gente che si annusa i calzini
+preliminari svogliati
+la faccia da orgasmo permanente
+foto di tette
+la brutalità della polizia
+cagare avanti e indietro, per sempre
+cagare in un portatile e chiuderlo
+cagare nella zuppa
+scelte di vita sbagliate
+una pessima igiene personale
+i colletti alzati
+le pornostar
+la povertà
+allergie potentissime
+cosce possenti
+saltellare felici
+antidolorifici da ricetta
+fingere che mi importi
+uova di pterodattilo
+la pubertà
+il pubblico ludibrio
+preservativi alla zucca speziata
+prendere a pugni un deputato
+cuccioli!
+mettere le cose al loro posto
+fare la fila
+riciclare i regali
+i rettangoli
+la repressione
+i ricchi
+cavalcare verso il tramonto
+strappare un cuore che batte ancora
+rapinare una banca del seme
+RoboCop
+correre nudi tra gli irrigatori
+finire lo sperma
+Babbo Natale
+dire "ti amo"
+lo scalpo
+la scienza
+Scientology
+il solletico allo scroto
+lavare sotto le pieghe
+la seduzione
+vedere la nonna nuda
+vedere mio padre piangere
+chiudere gente in una stanza coi gabbiani
+un rancore silenzioso e ribollente
+il disprezzo di sé
+il seppuku
+la servitù della gleba
+sette morti e tre in gravi condizioni
+l'umiliazione sessuale
+la tensione sessuale
+battaglie di cuscini sexy
+i mutaforma
+gli oggetti luccicanti
+cagare una salsiccia perfetta
+andare a un'orgia solo per il buffet
+stare zitti per guardare la partita
+il seno laterale
+il silenzio
+sedersi sulla mia faccia e insultarmi
+Skeletor
+strappare un biscotto di bocca a un orfano
+lo smegma
+annusare e baciare i miei piedi
+sniffare colla
+piangere su una cena surgelata
+missionario tenero e coccoloso
+farsela addosso
+risolvere i problemi con la violenza
+un po' di pace e silenzio, cazzo
+fondotinta, mascara e un tocco di blush
+un tizio qualunque
+una specie di uomo uccello
+una zuppa troppo calda
+spaghetti? Ancora?
+addominali spettacolari
+spendere i soldi sudati dei miei
+i capodogli
+l'autocombustione umana
+fissare un quadro facendo "mmmh"
+essere ancora vergine
+la sindrome di Stoccolma
+gli assaltatori imperiali
+i supplenti
+la malattia dell'esplosione improvvisa di cacca
+sole e arcobaleni
+sesso a sorpresa!
+dolce, dolce vendetta
+togliersi la maglietta
+insegnare l'amore a un robot
+le attività di team building
+una storia di merda senza finale
+il porno coi tentacoli
+la torsione testicolare
+quell'aggeggio che ti fulmina gli addominali
+il sogno americano
+l'arrivo della pizza
+l'arte della seduzione
+il parto che mi ha rovinato la vagina
+il Big Bang
+il fottuto buco nell'ozono
+la peste nera
+il sangue di Cristo
+il clitoride
+il sesso sfrenato dei tuoi, adesso
+il club di teatro
+l'economia
+la fine dei giorni
+l'orgasmo femminile
+il flauto dolce
+la follia dell'uomo
+il frutto proibito
+la Forza
+il soffitto di cristallo
+la Grande Depressione
+la Grande Guerra degli Emù
+il singhiozzo
+la Sacra Bibbia
+il millepiedi umano
+l'illusione della scelta nel tardo capitalismo
+la mano invisibile del mercato
+il paese della cioccolata
+la luce di un miliardo di soli
+la magia del teatro dal vivo
+il lattaio
+il miracolo del parto
+il passato
+il patriarcato
+i piccoli drammi della nobiltà
+la vita da pirata
+la placenta
+la trama di un film con troppe esplosioni
+il Papa
+le prugne che ti tengo sotto le ascelle
+l'Apocalisse
+le urla... le terribili urla
+il perineo
+il vero significato del Natale
+l'Übermensch
+la password del Wi-Fi
+la terapia
+la terza base
+questa risposta è postmoderna
+tre cazzi contemporaneamente
+gettare una vergine nel vulcano
+tirare uva a un uomo finché impazzisce
+il piede da trincea
+lo sballo totale
+venti tonnellate di guano
+una stupidità insondabile
+mutandine usate
+il Viagra
+la giustizia fai da te
+le mani da jazz
+i vichinghi
+vomitare frutti di mare e sanguinare dal culo
+aspettare il matrimonio
+svegliarsi mezzo nudi nel parcheggio dell'Autogrill
+il waterboarding
+il lucidalabbra sull'ano
+le mutande al rovescio per non lavarle
+i sogni bagnati
+quello che sa fare quella bocca
+quel che resta della Grande Barriera Corallina
+quando scoreggi ed esce qualcosa
+frignare finché non ottieni ciò che vuoi
+tirarlo fuori
+i doveri coniugali
+fare l'occhiolino ai vecchi
+pulirle il sedere
+la musica da maghi
+la pace nel mondo
+le parole
+venerare quella figa
+devi costruire altri piloni
+tua madre
+tuo fratello, quello strano
+il Presidente del Consiglio di turno
 `),
 classico: L(`
 una lenta e dolorosa presa di coscienza
