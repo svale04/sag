@@ -214,8 +214,8 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.8";
-const CACHE = "sah-v1";
+const VERSION = "2026.12.19.9";
+const CACHE = "sah-v2";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
 const E = window.Engine, CARDS = window.SAH_CARDS, Box = Sync.Box;
@@ -241,16 +241,18 @@ const joinURL = room => (window.claude ? ART_URL : location.origin + location.pa
 
 /* ================= PADRONE DI CASA ================= */
 function rebuildLib(){ L = E.library(CARDS, custom(), H.G.set.packs) }
+/* pacchetti nuovi arrivati con un aggiornamento: attivi subito anche se avevi impostazioni salvate */
+function addNewPacks(set){ const known = LS.get('packsKnown', ['classico', 'funerale', 'natale', 'sud', 'assurdo', 'gruppo']), ids = PACKS.map(p => p.id); if (known) for (const id of ids) if (!known.includes(id) && !set.packs.includes(id)) set.packs.push(id); set.packs = ids.filter(id => set.packs.includes(id)); LS.set('packsKnown', ids); return set }
 function saveH(){ if (H) LS.set('host', H) }
 async function hostCreate(id){
-  const keys = await Box.keypair(), set = Object.assign({}, E.DEFSET, LS.get('set', {}));
+  const keys = await Box.keypair(), set = addNewPacks(Object.assign({}, E.DEFSET, LS.get('set', {})));
   H = {room: Sync.secret(), keys, s: 0, r: uid(), G: E.create(set), ack: {}, pk: {}, seen: {}};
   H.G.usedA = LS.get('usedA', []); H.G.usedQ = LS.get('usedQ', []);
   rebuildLib(); E.join(H.G, L, {id: 'h', n: id.n, e: id.e}, nowMs()); saveH(); hostOpen();
 }
 function hostResume(){
   H = LS.get('host', null); if (!H || !Sync.isRoom(H.room) || !H.G) { H = null; return false }
-  H.r = uid(); H.seen = {}; rebuildLib();
+  H.r = uid(); H.seen = {}; if (H.G.phase === 'lobby') addNewPacks(H.G.set); rebuildLib();
   const t = nowMs(); for (const p of H.G.players) if (p.id !== 'h' && p.on) { p.on = false; p.offAt = t }   // tornano appena il loro stato arriva
   hostOpen(); return true;
 }

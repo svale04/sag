@@ -84,7 +84,7 @@ async function wake(on){ wlWant = on; try { if (on && !wl && navigator.wakeLock 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && wlWant) wake(true) });
 
 /* ---------- aggiornamenti: VERSION come nella tombola ---------- */
-function showUpdate(cache, core){ const b = $('#updBar'); if (!b.hidden) return; b.hidden = false; b.onclick = async () => { b.textContent = 'Aggiorno…'; try { if (window.caches) { const c = await caches.open(cache); await Promise.all(core.map(u => fetch(u, {cache: 'reload'}).then(r => r.ok && c.put(u, r)).catch(() => {}))) } } catch (e) {} location.reload() } }
+function showUpdate(cache, core){ const b = $('#updBar'); if (!b.hidden) return; b.hidden = false; b.onclick = async () => { b.textContent = 'Aggiorno…'; try { if (window.caches) for (const k of await caches.keys()) if (k.startsWith('sah-')) await caches.delete(k); const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) { await reg.update(); if (reg.waiting) reg.waiting.postMessage('skip') } } catch (e) {} location.reload() } }
 async function checkVersion(version, cache, core){ if (!/^https?:/.test(location.protocol) || window.claude || navigator.onLine === false) return; try { const r = await fetch('index.html?check=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return; const m = /VERSION\s=\s"([^"]+)"/.exec(await r.text()); if (m && m[1] > version) showUpdate(cache, core) } catch (e) {} }
 
 /* ---------- carta "tieni premuto" ---------- */

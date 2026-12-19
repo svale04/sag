@@ -1,7 +1,7 @@
 /* SVALE AGAINST HUMANITY — service worker (come Mr. Svale): dopo la prima apertura si apre anche offline.
-   Strategia: prima la copia salvata, la rete solo per ciò che manca. Gli aggiornamenti li gestisce la pagina
-   (avviso "Aggiornamento disponibile"), che rinfresca questa cache. La partita usa comunque internet (MQTT). */
-const CACHE = 'sah-v1';
+   Strategia: per i file del gioco prima la rete e la copia salvata solo offline; per i font prima la copia.
+   La partita usa comunque internet (MQTT). */
+const CACHE = 'sah-v2';
 const CORE = ['./', 'index.html', 'design.css', 'ui.js', 'sync.js', 'engine.js', 'cards.js', 'mqtt.min.js', 'qrcode.min.js', 'svale.webp', 'volto2.webp', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;800;900&display=swap';
 
@@ -32,9 +32,14 @@ self.addEventListener('fetch', e => {
   if (!mine && !font) return;
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
-    const hit = await c.match(r, {ignoreSearch: mine}) || (r.mode === 'navigate' ? await c.match('index.html') : null);
+    if (mine) {
+      /* file del gioco: prima la rete (così gli aggiornamenti arrivano subito), la copia salvata solo offline */
+      try { const res = await fetch(r, {cache: 'no-cache'}); if (res.ok) c.put(r, res.clone()); return res }
+      catch (err) { return (await c.match(r, {ignoreSearch: true})) || (r.mode === 'navigate' ? await c.match('index.html') : null) || Response.error() }
+    }
+    const hit = await c.match(r);
     if (hit) return hit;
-    try { const res = await fetch(r); if (res.ok) c.put(r, res.clone()); return res }
-    catch (err) { return Response.error() }
+    try { const res = await fetch(r); if (res.ok) c.put(r, res.clone()); return res } catch (err) { return Response.error() }
   })());
 });
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting() });
