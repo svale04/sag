@@ -74,6 +74,7 @@ class Phone:
                 pg.locator('#jF button.pri').click()
                 need -= 1
             cards = pg.locator('.fan .acard:not(.jolly)')
+            # carta cliccata sul testo, non sul bottone 🔄
             for i in range(need):
                 cards.nth(i).click()
             pg.locator('#hPlay').click()

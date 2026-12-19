@@ -56,13 +56,16 @@
 .acard{background:#fff;color:#141414;padding:16px 14px 34px;font:800 1.12rem/1.2 var(--disp);text-align:left}
 .topq{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:4}
 .fanwrap{margin:0 -18px;position:relative}
-.fan{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:18px 18px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fan{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:30px 18px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fan::-webkit-scrollbar{display:none}
 .fan .acard{flex:none;width:min(62vw,230px);min-height:min(56vw,210px);scroll-snap-align:center;transform:rotate(var(--r,0deg));transition:transform .15s,background .15s}
 .fan .acard.sel{background:var(--gold);transform:translateY(-10px) rotate(0) scale(1.03)}
 .fan .acard .no{position:absolute;top:-12px;right:-10px;width:36px;height:36px;font-size:1rem;border:3px solid #fff;box-shadow:3px 3px 0 rgba(0,0,0,.35);animation:zoom .3s cubic-bezier(.2,1.6,.4,1) both}
 .fan .acard .nwb{position:absolute;top:-11px;left:12px;font:900 .62rem var(--disp);background:var(--c4);color:#141414;border:2px solid #141414;border-radius:99px;padding:2px 8px;transform:rotate(-4deg)}
 .fan .acard.jolly{background:var(--paper2);color:var(--ink);border-style:dashed;border-color:var(--k)}
+.fan .acard.gold{background:linear-gradient(135deg,#ffe27a,#ffd23f 45%,#f5b800);color:#141414;border-style:solid;border-color:#141414}
+.fan .acard.gold .nwb{background:#141414;color:#ffd23f}
+.fan .acard .rd{position:absolute;right:8px;bottom:6px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);border:2px solid #141414;font-size:1.05rem;box-shadow:2px 2px 0 #141414}
 .fan .acard.jolly.sel{background:var(--gold);color:#141414;border-color:#141414}
 .fan .acard.jolly i{display:block;font-style:normal;font-size:2rem;margin-bottom:6px}
 .fan .acard.jolly small{display:block;font:700 .8rem var(--sans);margin-top:6px;opacity:.75}
@@ -211,7 +214,7 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.3";
+const VERSION = "2026.12.19.4";
 const CACHE = "sah-v1";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
@@ -429,7 +432,7 @@ function howTo(){ openSheet(`<h3>Come si gioca</h3><div class="steps">
 <div><i>2</i><p>Ognuno ha <b>10 carte bianche</b>. A ogni round c'è un <b>Giudice</b> 👨‍⚖️ a turno: legge ad alta voce la <b>carta nera</b> con uno o due spazi vuoti.</p></div>
 <div><i>3</i><p>Gli altri scelgono dal telefono la risposta <b>più terribile e divertente</b> (con due spazi: due carte, nell'ordine giusto). Si vede chi ha giocato, mai cosa.</p></div>
 <div><i>4</i><p>Il Giudice legge le frasi complete, <b>anonime e mescolate</b>, e sceglie la vincitrice. Chi l'ha giocata prende un'anima dannata 💀.</p></div>
-<div><i>★</i><p>Vince chi arriva per primo alle anime stabilite. Extra: <b>3 jolly</b> per scrivere tu la risposta al posto di una carta, un <b>cambio mano</b> a partita e <b>il Diavolo</b> 😈 che gioca a caso.</p></div>
+<div><i>★</i><p>Vince chi arriva per primo alle anime stabilite. Extra: <b>3 jolly</b> per cambiare una carta con un'altra del mazzo, un <b>jolly oro</b> 🌟 che arriva a caso a uno solo e ci scrivi quello che vuoi, un <b>cambio mano</b> a partita e <b>il Diavolo</b> 😈 che gioca a caso.</p></div>
 </div><div class="acts"><button class="btn pri" id="okHow">Ho capito</button></div>`, sh => sh.querySelector('#okHow').onclick = closeSheet) }
 function vConnecting(){ app.innerHTML = `<section class="screen home"><div class="kicker">Svale Against Humanity</div><div class="grow"></div><h2 class="phase" style="font-size:1.6rem"><span class="net"></span>Mi collego alla stanza…</h2><p class="tag">Se ci mette troppo, controlla la connessione.</p>${faces()}<div class="grow"></div><div class="foot"><button class="btn" id="cBack">← Torna alla home</button></div></section>`; $('#cBack').onclick = () => { if (link) link.leave(); link = null; V.room = null; history.replaceState(null, '', location.pathname + location.search); go('home') } }
 
@@ -438,7 +441,7 @@ const segH = (id, opts, cur, dis) => `<div class="seg" id="${id}">${opts.map(([v
 function qrInto(el, room){ if (!el) return; el.innerHTML = ''; const url = joinURL(room);
   if (!window.QRCode) { el.className = 'qrbox no'; el.textContent = url; return } try { new QRCode(el, {text: url, width: 480, height: 480, colorDark: '#111111', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M}); el.title = '' } catch (e) { el.className = 'qrbox no'; el.textContent = 'QR non disponibile' } }
 function setSummary(st){ const pk = st.packs.map(id => (PACKS.find(p => p.id === id) || {}).e).join(' ');
-  return `<div class="setro"><span>${pk}</span><span>🏁 ${st.goal} 💀${st.rounds ? ' o ' + st.rounds + ' round' : ''}</span><span>${st.devil ? '😈 Diavolo' : '😇 Niente Diavolo'}</span><span>${st.timer ? '⏱️ ' + st.timer + ' s' : '⏱️ libero'}</span><span>♻️ ${st.swap === 'off' ? 'no' : st.swap ? '1 💀' : 'gratis'}</span><span>✍️ ${st.jolly ? '3 jolly' : 'no jolly'}</span></div>` }
+  return `<div class="setro"><span>${pk}</span><span>🏁 ${st.goal} 💀${st.rounds ? ' o ' + st.rounds + ' round' : ''}</span><span>${st.devil ? '😈 Diavolo' : '😇 Niente Diavolo'}</span><span>${st.timer ? '⏱️ ' + st.timer + ' s' : '⏱️ libero'}</span><span>♻️ ${st.swap === 'off' ? 'no' : st.swap ? '1 💀' : 'gratis'}</span><span>🔄 ${st.jolly ? '3 jolly + 🌟 oro' : 'no jolly'}</span></div>` }
 function vLobby(){
   const pv = V.pub, ps = pv.ps.filter(p => !p.l), host = V.host, st = pv.set, n = ps.length;
   app.innerHTML = `<section class="screen">
@@ -453,7 +456,7 @@ function vLobby(){
       <label class="fld tog"><b>😈 Il Diavolo gioca con voi</b><input type="checkbox" id="sDv" ${st.devil ? 'checked' : ''}></label>
       <div class="fld"><b>Timer per giocare la carta</b>${segH('sTm', [[0, 'Senza'], [30, '30 s'], [60, '60 s']], st.timer)}</div>
       <div class="fld"><b>Cambio mano (una volta)</b>${segH('sSw', [['off', 'No'], [0, 'Gratis'], [1, '1 💀']], st.swap)}</div>
-      <label class="fld tog"><b>✍️ 3 jolly da scrivere al posto di una carta</b><input type="checkbox" id="sJl" ${st.jolly ? 'checked' : ''}></label>
+      <label class="fld tog"><b>🔄 3 jolly cambio carta + 🌟 1 jolly oro</b><input type="checkbox" id="sJl" ${st.jolly ? 'checked' : ''}></label>
       <button class="btn" id="sCustom" style="width:100%;margin-top:8px">🔥 Carte del gruppo</button>` : setSummary(st)}</div>
     ${!host && !ps.some(p => p.id === myId()) ? '<div class="panel"><p><b>Non sei nella lista.</b> La stanza potrebbe essere piena (massimo 12) oppure il padrone di casa ti ha tolto.</p></div>' : ''}
     <div class="foot">${host ? `<button class="btn pri big" id="lGo" ${n < 3 ? 'disabled' : ''}>${n < 3 ? `Servono almeno 3 giocatori (${n}/3)` : `Inizia in ${n} 😈`}</button>` : `<div class="waitbox">Aspettiamo che ${esc(P('h').e)} ${esc(P('h').n)} inizi la partita…</div>`}</div></section>`;
@@ -481,6 +484,7 @@ function timerHTML(){ return V.pub.ph === 'play' && V.pub.tot ? '<div class="tli
 function vGame(){
   const pv = V.pub, me = myId(), judge = pv.j === me, mp = P(me);
   if (V.selKey !== pv.rd + '|' + pv.game) { V.selKey = pv.rd + '|' + pv.game; V.sel = []; V.jt = {} }
+  if (V.priv && V.priv.gold && V.goldSeen !== pv.game) { V.goldSeen = pv.game; SFX.fanfare(); vibrate([80, 40, 80, 40, 300]); confetti(120); overlay('<div class="cele"><div class="big">🌟</div><div class="k">JOLLY ORO!</div><div class="sub">Solo tu: scrivi la risposta che vuoi, quando vuoi.</div></div>', 2600) }
   if (pv.ph === 'end') return vEnd();
   if (pv.ph === 'reveal') return vReveal();
   if (pv.ph === 'judge') return vJudge();
@@ -506,8 +510,8 @@ function vGame(){
   bindGame();
 }
 function vHand(){
-  const pv = V.pub, pr = V.priv, need = pv.q.s, hand = pr.h, jl = pv.set.jolly ? pr.jl : 0;
-  V.sel = V.sel.filter(k => k.startsWith('J') ? +k.slice(1) < jl && V.jt[k] : hand.some(h => h[0] === k));
+  const pv = V.pub, pr = V.priv, need = pv.q.s, hand = pr.h, jl = pv.set.jolly ? pr.jl : 0, gold = pr.gold || 0;
+  V.sel = V.sel.filter(k => k.startsWith('J') ? +k.slice(1) < gold && V.jt[k] : hand.some(h => h[0] === k));
   const txt = k => k.startsWith('J') ? V.jt[k] : (hand.find(h => h[0] === k) || [])[1];
   const st = pv.set, canSwap = st.swap !== 'off' && !pr.sw && (P(myId()).sc >= (+st.swap || 0));
   /* carte arrivate in questo round: in testa al ventaglio, con l'etichetta NUOVA */
@@ -516,17 +520,19 @@ function vHand(){
   else if (V.known.rk !== rk) { V.known.fresh = new Set(keys.filter(k => !V.known.set.has(k))); V.known.rk = rk; V.known.set = new Set(keys); if (V.known.fresh.size && V.known.fresh.size < keys.length) toast(`🃏 ${V.known.fresh.size === 1 ? 'Ti è arrivata una carta nuova' : 'Ti sono arrivate ' + V.known.fresh.size + ' carte nuove'}`) }
   else keys.forEach(k => V.known.set.add(k));
   const ord = hand.slice().sort((a, b) => V.known.fresh.has(b[0]) - V.known.fresh.has(a[0]));
-  const cards = ord.map(([k, t], i) => { const n = V.sel.indexOf(k), nw = V.known.fresh.has(k); return `<button class="acard ${n >= 0 ? 'sel' : ''} ${nw ? 'nw' : ''}" data-c="${esc(k)}" style="--r:${((i * 37) % 7 - 3) * .8}deg">${nw ? '<span class="nwb">NUOVA</span>' : ''}${capA(t)}${n >= 0 && need > 1 ? `<i class="no">${n + 1}</i>` : ''}</button>` });
-  for (let j = 0; j < Math.min(jl, need); j++) { const k = 'J' + j, n = V.sel.indexOf(k); cards.push(`<button class="acard jolly ${n >= 0 ? 'sel' : ''}" data-c="${k}" style="--r:${j ? 2 : -2}deg"><i>✍️</i>${V.jt[k] ? capA(V.jt[k]) : 'Carta jolly'}<small>${V.jt[k] ? 'Tocca per toglierla' : 'Scrivi tu la risposta · ' + (jl === 1 ? 'ultimo jolly' : 'ne hai ' + jl)}</small>${n >= 0 && need > 1 ? `<i class="no">${n + 1}</i>` : ''}</button>`) }
+  const cards = ord.map(([k, t], i) => { const n = V.sel.indexOf(k), nw = V.known.fresh.has(k); return `<button class="acard ${n >= 0 ? 'sel' : ''} ${nw ? 'nw' : ''}" data-c="${esc(k)}" style="--r:${((i * 37) % 7 - 3) * .8}deg">${nw ? '<span class="nwb">NUOVA</span>' : ''}${capA(t)}${jl && n < 0 ? `<span class="rd" data-rd="${esc(k)}" role="button" aria-label="Cambia questa carta">🔄</span>` : ''}${n >= 0 && need > 1 ? `<i class="no">${n + 1}</i>` : ''}</button>` });
+  for (let j = 0; j < Math.min(gold, need); j++) { const k = 'J' + j, n = V.sel.indexOf(k); cards.unshift(`<button class="acard jolly gold ${n >= 0 ? 'sel' : ''}" data-c="${k}" style="--r:-2deg"><span class="nwb">JOLLY ORO</span><i>🌟</i>${V.jt[k] ? capA(V.jt[k]) : 'Scrivi quello che vuoi'}<small>${V.jt[k] ? 'Tocca per toglierla' : 'Ti è capitato una volta sola: usalo bene'}</small>${n >= 0 && need > 1 ? `<i class="no">${n + 1}</i>` : ''}</button>`) }
   const ok = V.sel.length === need;
   app.innerHTML = `<section class="screen">${topBar('Giudice: ' + esc(P(pv.j).e + ' ' + P(pv.j).n))}
     <div class="topq"><div class="qcard mini">${qHTML(pv.q.t, V.sel.map(txt))}${need === 2 ? '<span class="pick2">2 CARTE</span>' : ''}</div></div>${timerHTML()}
     <p class="ask">${need === 2 ? (V.sel.length ? (ok ? 'Perfetto. Così suona?' : 'Ora la seconda carta') : 'Scegli 2 carte, nell\'ordine giusto') : (ok ? 'Così suona?' : 'Scegli la risposta più terribile')}<small>Scorri le carte · tocca per scegliere</small></p>
     <div class="fanwrap"><div class="fan" id="fan" data-keep="fan">${cards.join('')}</div></div>
+    ${pv.set.jolly ? `<p class="fanhint">${jl ? `🔄 Jolly cambio carta: <b>${jl}</b> · tocca 🔄 su una carta per pescarne un'altra` : '🔄 Jolly cambio carta finiti'}</p>` : ''}
     ${whoHTML(true)}
     <div class="foot"><button class="btn pri big" id="hPlay" ${ok ? '' : 'disabled'}>${ok ? 'Gioca 😈' : need === 2 ? `Scegli ${need - V.sel.length} cart${need - V.sel.length === 1 ? 'a' : 'e'}` : 'Scegli una carta'}</button>
     ${st.swap !== 'off' && !pr.sw ? `<button class="linky" id="hSwap" ${canSwap ? '' : 'disabled'}>${canSwap ? `♻️ Cambia tutta la mano${+st.swap ? ' (−1 💀)' : ''}` : '♻️ Cambio mano: serve 1 💀'}</button>` : ''}</div></section>`;
-  $('#fan').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c, i = V.sel.indexOf(k);
+  $('#fan').onclick = e => { const rd = e.target.closest('[data-rd]'); if (rd) { e.stopPropagation(); SFX.flip(); vibrate(20); toast(`🔄 Carta cambiata · ${jl - 1 ? 'ne restano ' + (jl - 1) : 'era l\'ultimo jolly'}`); intent({t: 'redraw', k: rd.dataset.rd}); return }
+    const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c, i = V.sel.indexOf(k);
     if (k.startsWith('J')) { if (i >= 0) { V.sel.splice(i, 1); SFX.pop(); return render() } return jollySheet(k) }
     if (i >= 0) V.sel.splice(i, 1); else { if (V.sel.length >= need) V.sel.shift(); V.sel.push(k) } SFX.sel(); vibrate(10); render() };
   $('#hPlay').onclick = async () => { if (V.sel.length !== need) return; const c = V.sel.map(k => k.startsWith('J') ? {j: V.jt[k]} : k); SFX.play(); vibrate(40); const sel = V.sel.slice(); V.sel = [];
@@ -535,7 +541,7 @@ function vHand(){
   const sw = $('#hSwap'); if (sw) sw.onclick = async () => { if (!await ask('Cambiare tutta la mano?', `Butti le tue 10 carte e ne peschi 10 nuove.${+st.swap ? ' Costa 1 anima 💀.' : ''} Si può fare una volta sola per partita.`, 'Cambia ♻️')) return; V.sel = []; SFX.flip(); await intent({t: 'swap'}); if (!V.host) toast('Mano nuova in arrivo ♻️') };
   bindGame();
 }
-function jollySheet(k){ openSheet(`<form id="jF" style="display:grid;gap:12px"><h3>✍️ Carta jolly</h3><p>Scrivi la tua risposta. Massimo 8 parole, il resto lo fa la cattiveria.</p>
+function jollySheet(k){ openSheet(`<form id="jF" style="display:grid;gap:12px"><h3>🌟 Jolly oro</h3><p>Scrivi la risposta che vuoi, la più cattiva che ti viene. Massimo 8 parole.</p>
   <input class="inp" id="jT" maxlength="60" value="${esc(V.jt[k] || '')}" placeholder="es. il gatto della suocera" autocomplete="off">
   <div class="acts"><button type="button" class="btn" id="jX">Annulla</button><button class="btn pri">Usa questa</button></div></form>`, sh => {
     const t = sh.querySelector('#jT'); setTimeout(() => t.focus(), 50); sh.querySelector('#jX').onclick = closeSheet;

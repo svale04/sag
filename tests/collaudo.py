@@ -101,8 +101,20 @@ with sync_playwright() as pw:
     check(len(sp_after) == 10 and not set(sp_after) & set(sp_before), f'cambio mano: {sp.name} ha 10 carte tutte nuove')
     check(sp.page.locator('#hSwap').count() == 0, 'il cambio mano si può fare una volta sola')
     harvest(allp)
+    # jolly cambio carta: una carta sola cambia, i jolly scendono a 2
+    rp_before = [t for _, t in jp.st()['priv']['h']]
+    jp.page.locator('.fan .acard [data-rd]').first.click()
+    jp.page.wait_for_function('() => window.__SAH.V.priv.jl === 2', timeout=10000)
+    rp_after = [t for _, t in jp.st()['priv']['h']]
+    check(len(rp_after) == 10 and len(set(rp_before) - set(rp_after)) == 1, 'jolly cambio carta: una carta sostituita con una nuova del mazzo, ne restano 2')
+    # jolly oro: il test lo consegna a questo telefono (in partita arriva a caso a uno solo)
+    me_jp = jp.st()['me']
+    host.page.evaluate('id => { const S = window.__SAH; S.H.G.players.find(p => p.id === id).gold = 1; S.refresh() }', me_jp)
+    jp.page.wait_for_function('() => window.__SAH.V.priv.gold === 1', timeout=10000); time.sleep(3)
+    check(jp.page.locator('.acard.gold').count() == 1, 'il jolly oro compare nella mano')
+    gr = host.page.evaluate('() => window.__SAH.H.G.goldRound'); check(2 <= gr <= 5, f'il jolly oro arriverà a caso al round {gr}')
     # due carte nell'ordine: il primo telefono usa un jolly come prima carta
-    jp.page.locator('.acard.jolly').first.click(); jp.page.fill('#jT', JOLLY); jp.page.locator('#jF button.pri').click()
+    jp.page.locator('.acard.gold').first.click(); jp.page.fill('#jT', JOLLY); jp.page.locator('#jF button.pri').click()
     jp.page.locator('.fan .acard:not(.jolly)').nth(3).click()
     jp.shot(f'{SHOTS}/04-mano-due-spazi.png')
     hscroll_ok([jp], 'mano')

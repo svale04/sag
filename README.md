@@ -8,7 +8,7 @@ Il gioco di carte per adulti a frasi da completare, **humor nero al 95%**. Ognun
 - Chi apre **Crea stanza** è il padrone di casa: arbitra la partita e gioca anche lui. Gli altri inquadrano il QR.
 - 3–12 giocatori, 10 carte bianche a testa, un Giudice a turno che legge la carta nera.
 - Le frasi arrivano al Giudice **anonime e mescolate**; chi vince prende un'anima dannata 💀 e il timbro BUFFONE 🤡.
-- Extra: 3 jolly per scrivere tu la risposta, un cambio mano a partita, il Diavolo 😈 che gioca a caso, reazioni, schermo grande (TV).
+- Extra: 3 jolly per cambiare una carta, 1 jolly oro 🌟 a caso dove scrivi quello che vuoi, un cambio mano a partita, il Diavolo 😈 che gioca a caso, reazioni, schermo grande (TV).
 
 ## File
 | file | cosa fa |

@@ -41,7 +41,7 @@ function join(G, L, o, now){
   let p = P(G, o.id);
   if (p) { p.n = o.n; p.e = o.e; if (!p.on || p.left) { p.on = true; p.left = false } return {ok: true, back: true} }
   if (humans(G).length >= MAXP) return {ok: false, err: 'Stanza piena: massimo 12 giocatori'};
-  p = {id: o.id, n: o.n, e: o.e, sc: 0, from: G.phase === 'lobby' || G.phase === 'end' ? 1 : G.round + 1, left: false, on: true, offAt: 0, jl: G.set.jolly ? 3 : 0, sw: false, k: o.k || ''};
+  p = {id: o.id, n: o.n, e: o.e, sc: 0, from: G.phase === 'lobby' || G.phase === 'end' ? 1 : G.round + 1, left: false, on: true, offAt: 0, jl: G.set.jolly ? 3 : 0, gold: 0, sw: false, k: o.k || ''};
   G.players.push(p);
   if (G.phase !== 'lobby' && G.phase !== 'end') deal(G, L, p.id);
   return {ok: true, fresh: true};
@@ -68,7 +68,8 @@ function start(G, L, now){
   const ps = humans(G);
   if (ps.length < 3) return {ok: false, err: 'Servono almeno 3 giocatori'};
   if (!L.poolQ.length || L.poolA.length < 20) return {ok: false, err: 'Scegli almeno un pacchetto con abbastanza carte'};
-  G.players = ps; G.players.forEach(p => { p.sc = 0; p.from = 1; p.jl = G.set.jolly ? 3 : 0; p.sw = false });
+  G.players = ps; G.players.forEach(p => { p.sc = 0; p.from = 1; p.jl = G.set.jolly ? 3 : 0; p.gold = 0; p.sw = false });
+  G.goldRound = G.set.jolly ? 2 + rnd(4) : 0;          // il jolly oro arriva una sola volta, in un round a caso tra il 2 e il 5
   G.hands = {}; G.devil = 0; G.round = 0; G.judge = null; G.hist = []; G.rx = []; G.over = false; G.win = null; G.sents = null; G.subs = {};
   for (const p of G.players) deal(G, L, p.id);
   nextRound(G, L, now, Infinity);
@@ -87,6 +88,7 @@ function nextRound(G, L, now, grace){
   G.subs = {}; G.sents = null; G.ri = 0; G.win = null; G.rx = [];
   G.deadline = G.set.timer ? now + G.set.timer * 1000 : 0;
   G.phase = 'play';
+  if (G.goldRound && G.round >= G.goldRound) { const c = present(G, now, grace).filter(p => p.id !== G.judge); if (c.length) { c[rnd(c.length)].gold = 1; G.goldRound = 0 } }
 }
 const pending = (G, now, grace) => present(G, now, grace).filter(p => p.id !== G.judge && !G.subs[p.id]);
 function ready(G, now, grace){ const hs = Object.keys(G.subs).length; return !pending(G, now, grace).length && hs >= 1 && hs + (G.set.devil ? 1 : 0) >= 2 }
@@ -107,7 +109,7 @@ function reveal(G, L, s, now){
   const top = Math.max(G.devil, ...G.players.map(x => x.sc));
   G.over = top >= G.set.goal || (G.set.rounds > 0 && G.round >= G.set.rounds);
 }
-function giveBack(G, id){ const s = G.subs[id]; if (!s) return; const p = P(G, id); for (let i = 0; i < s.a.length; i++) { if (s.k && s.k[i]) G.hands[id].push(s.k[i]); else if (p && s.j && s.j[i]) p.jl++ } delete G.subs[id] }
+function giveBack(G, id){ const s = G.subs[id]; if (!s) return; const p = P(G, id); for (let i = 0; i < s.a.length; i++) { if (s.k && s.k[i]) G.hands[id].push(s.k[i]); else if (p && s.j && s.j[i]) p.gold++ } delete G.subs[id] }
 
 function act(G, L, id, it, now, grace){
   const p = P(G, id), fx = [];
@@ -128,8 +130,8 @@ function act(G, L, id, it, now, grace){
         else if (x && typeof x.j === 'string') { const t = x.j.replace(/\s+/g, ' ').trim().slice(0, 60); if (!t) return no('Jolly vuoto'); nj++; ks.push(null); a.push(t); j.push(1) }
         else return no('?');
       }
-      if (nj > p.jl) return no('Jolly finiti');
-      p.jl -= nj; G.hands[id] = h.filter(k => !ks.includes(k));
+      if (nj > p.gold) return no('Non hai il jolly oro');
+      p.gold -= nj; G.hands[id] = h.filter(k => !ks.includes(k));
       G.subs[id] = {a, k: ks, j};
       fx.push('played');
       if (ready(G, now, grace)) { toJudge(G, L); fx.push('judge') }
@@ -143,6 +145,16 @@ function act(G, L, id, it, now, grace){
       const cost = +G.set.swap || 0;
       if (p.sc < cost) return no('Ti serve almeno ' + cost + ' 💀');
       p.sc -= cost; p.sw = true; G.hands[id] = []; deal(G, L, id); fx.push('swap');
+      break }
+    case 'redraw': {
+      /* jolly: butti una carta della mano e ne peschi un'altra dal mazzo */
+      if (p.jl < 1) return no('Cambi carta finiti');
+      if (G.phase !== 'play' && G.phase !== 'reveal') return no('Non è il momento');
+      if (G.phase === 'play' && G.subs[id]) return no('Hai già giocato');
+      const h = G.hands[id] || [];
+      if (!h.includes(it.k)) return no('Carta non tua');
+      const [nk] = draw(G, L.poolA, 'usedA', 1, inHands(G)); if (!nk) return no('Mazzo vuoto');
+      h[h.indexOf(it.k)] = nk; p.jl--; fx.push('redraw');
       break }
     case 'read': {
       if (G.phase !== 'judge' || id !== G.judge) return no('Solo il Giudice');
@@ -224,7 +236,7 @@ function publicView(G, now, grace){
 function privateView(G, L, id){
   const p = P(G, id); if (!p) return null;
   const s = G.subs[id];
-  return {h: (G.hands[id] || []).map(k => [k, L.A[k]]).filter(x => x[1]), jl: p.jl, sw: p.sw, my: s ? s.a : null, ms: G.sents ? (G.sents.find(x => x.o === id) || {}).id || null : null};
+  return {h: (G.hands[id] || []).map(k => [k, L.A[k]]).filter(x => x[1]), jl: p.jl, gold: p.gold, sw: p.sw, my: s ? s.a : null, ms: G.sents ? (G.sents.find(x => x.o === id) || {}).id || null : null};
 }
 /* fine partita -> di nuovo in sala d'attesa con gli stessi giocatori */
 function backToLobby(G){ G.phase = 'lobby'; G.round = 0; G.judge = null; G.q = null; G.subs = {}; G.sents = null; G.win = null; G.hist = []; G.rx = []; G.over = false; G.devil = 0; G.game++; G.players = G.players.filter(p => !p.left); G.players.forEach(p => { p.sc = 0; p.from = 1 }); G.hands = {} }

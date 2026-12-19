@@ -51,7 +51,7 @@ const SFX = {
   fanfare(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, .28, {type: 'triangle', at: i * .12})); tone(1047, .7, {type: 'triangle', v: .14, at: .5}) },
   sad(){ [392, 370, 349, 330].forEach((f, i) => tone(f, i < 3 ? .3 : .8, {type: 'triangle', v: .13, at: i * .3})) }
 };
-function vibrate(p){ if (!S.vib) return; try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} }
+function vibrate(p){ if (!S.vib || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return; try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} }
 function toast(msg){ const box = $('#toasts'); box.querySelectorAll('.toast').forEach((o, i, l) => { if (i < l.length - 1) o.remove() }); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; box.append(t); setTimeout(() => t.remove(), 3600) }
 
 /* ---------- coriandoli ---------- */
