@@ -6,8 +6,55 @@
 (function(){
 const L = s => s.split("\n").map(x => x.trim()).filter(Boolean);
 window.SAH_CARDS = {
-packs: [{id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "hard", e: "🍆", n: "Hard, vietato ai preti"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "meme", e: "📱", n: "Brainrot e OnlyFans"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
+packs: [{id: "compagnia", e: "👥", n: "La compagnia"}, {id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "hard", e: "🍆", n: "Hard, vietato ai preti"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "meme", e: "📱", n: "Brainrot e OnlyFans"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
 q: {
+compagnia: L(`
+Al funerale di Alceste, Svale ha letto ad alta voce ____.
+Il testamento di Raffaella lascia tutto a ____.
+Il segreto che Gaia si porterà nella tomba: ____.
+Gabriele ha perso la serata per colpa di ____.
+La prossima app che Svale costruirà con Claude servirà a ____.
+Cosa c'è davvero nella borsa di Giulia? ____.
+Christian alle tre di notte manda vocali su ____.
+Il gruppo WhatsApp della compagnia è esploso per colpa di ____.
+Luna ha un piano per l'apocalisse: ____.
+Sara ha annullato la cena dell'ultimo minuto per ____.
+Il motivo per cui Elena non risponde ai messaggi: ____.
+Angela ha confessato al prete ____. Il prete si è dimesso.
+Andrea ha una nuova passione: ____.
+Nel 2050 la compagnia si ritroverà in un ospizio a parlare di ____.
+Il film sulla vita di Alceste si intitolerà "____".
+Il soprannome segreto che la compagnia ha dato a Svale: ____.
+Durante l'ultima vacanza insieme è successo ____. Non se ne parla più.
+L'epitaffio di Christian: "Qui giace uno che amava ____."
+Giulia e Sara non si parlano più per colpa di ____.
+Il regalo di compleanno peggiore che Gabriele abbia mai fatto: ____.
+Elena sostiene di avere un talento nascosto: ____.
+Luna dice sempre "mai più", poi arriva ____.
+Raffaella ha una lista nera. Al primo posto: ____.
+Il curriculum di Andrea, alla voce "competenze": ____.
+La cosa che Angela non perdonerà mai a nessuno: ____.
+Al matrimonio di Gaia i testimoni saranno ____ e ____.
+Svale ha creato ____ per vendicarsi di ____.
+Se la compagnia fosse un film horror, il primo a morire sarebbe ____, per colpa di ____.
+Alceste e Christian aprono un'attività insieme: ____ con ____.
+Sara porta ____, Luna porta ____. La serata finisce in Questura.
+Il necrologio di Gabriele: "Ci ha lasciati per colpa di ____."
+Alla veglia funebre di Svale, la compagnia ha giocato a ____.
+Le ultime parole di Raffaella: "____".
+Il medico ha dato a Christian sei mesi. Li passerà con ____.
+All'inferno, Angela ha già prenotato un tavolo vicino a ____.
+La causa di morte di Andrea, secondo la compagnia: ____.
+Al funerale di Giulia, Sara indossava ____.
+Elena ha scritto nel testamento: "A Luna lascio ____."
+Il fantasma di Alceste perseguita ancora ____.
+Gaia ha venduto l'anima al diavolo in cambio di ____.
+Sabato sera al Calmo, Gabriele ha incontrato ____.
+Al Janus la compagnia è stata cacciata per colpa di ____.
+L'unico motivo per cui qualcuno va ancora da Redaca: ____.
+Il nuovo cocktail del Calmo si chiama ____.
+Prima il Calmo, poi il Janus, poi ____: la serata perfetta secondo Christian.
+`),
 classico: L(`
 Al mio funerale voglio solo ____.
 Il medico mi ha dato sei mesi di vita. Li passerò con ____.
@@ -423,6 +470,152 @@ Il rettiliano mi ha offerto ____ in cambio di ____.
 `),
 },
 a: {
+compagnia: L(`
+Svale che inventa un gioco alle due
+il telefono di Svale con trecento schede aperte
+Svale che chiede a Claude anche cosa mangiare
+la tombola di Svale con regole a sorpresa
+Sara in ritardo di quaranta minuti
+Sara che dice "arrivo" ancora in pigiama
+il vocale di Sara di undici minuti
+Luna che prende tutto troppo sul serio
+la fase lunare di Luna
+Luna che sparisce senza salutare
+Gabriele che giura di non bere più
+Gabriele al terzo spritz
+le teorie di Gabriele alle quattro di notte
+Gaia che organizza tutto con il foglio Excel
+il gruppo WhatsApp fondato da Gaia
+Gaia che racconta lo stesso aneddoto, ancora
+Alceste, nome da tragedia greca
+Alceste che parla come un filosofo dell'Ottocento
+il dramma esistenziale di Alceste al bar
+il nonno immaginario di Alceste
+Christian che conosce sempre uno che conosce uno
+la playlist di Christian alle feste
+Christian che arriva con un amico mai visto
+Giulia che fa le storie Instagram a tutto
+la borsa di Giulia, buco nero tascabile
+Giulia che prenota e poi disdice
+Elena che risponde dopo tre giorni
+le spunte blu di Elena
+Elena che giudica in silenzio
+Raffaella che non perdona e non dimentica
+la lista nera di Raffaella
+la vendetta lenta e paziente di Raffaella
+Angela e la sua faccia da santa
+Angela che sa tutto di tutti
+il rosario di Angela usato come arma
+Andrea che ha sempre una scusa pronta
+Andrea che sparisce quando arriva il conto
+la macchina di Andrea, una discarica su ruote
+la cena da Svale coi piatti di plastica
+la vacanza della compagnia finita in pronto soccorso
+il conto diviso in dodici con la calcolatrice
+il fantacalcio della compagnia e le sue faide
+la foto di gruppo in cui nessuno sorride
+il compleanno a sorpresa scoperto da tutti
+il karaoke della compagnia, crimine contro l'umanità
+la discussione su chi guida al ritorno
+il pranzo della domenica a casa di Raffaella
+la grigliata di Gabriele con la carne bruciata
+il segreto di Sara che sanno tutti
+la cotta segreta di Luna, nota a tutti
+la crisi di mezza età anticipata di Christian
+Giulia che si perde nel bagno del Janus
+il tatuaggio di Elena di cui si pente
+la suocera di Angela
+il cugino di Andrea, sempre lui
+Svale e Alceste che litigano sulle regole
+Gaia e Giulia che parlano insieme senza ascoltarsi
+Sara e Luna alla quarta bottiglia
+la vacanza di gruppo raccontata cento volte
+la chat della compagnia silenziata da tutti
+il messaggio "chi c'è stasera?" senza risposte
+la sedia vuota di chi ha dato buca
+le dodici opinioni diverse sul ristorante
+il ristorante scelto da Svale, sempre lo stesso
+il Secret Santa della compagnia
+il Secret Santa da cinque euro di Andrea
+il regalo riciclato di Christian
+il pigiama party di Gaia a trent'anni
+la serata giochi da tavolo finita in rissa
+il Monopoly di Svale con le regole sue
+il sonnambulismo di Alceste in campeggio
+la paura del buio di Gabriele
+le scarpe nuove di Giulia, già sporche
+la dieta di Elena che inizia sempre lunedì
+il lunedì di Elena che non arriva mai
+le lacrime di Raffaella al film dei cartoni
+la messa domenicale di Angela con l'ansia
+lo stand-up comedy di Andrea senza risate
+la terapia di gruppo della compagnia
+il funerale di Svale organizzato con un'app
+le ceneri di Alceste sparse al Calmo
+l'eredità di Gabriele: tre bollette e un cactus
+la lapide di Sara con scritto "arrivo"
+l'oroscopo di Luna preso come legge
+Christian geloso del proprio gatto
+Giulia che piange al matrimonio di sconosciuti
+Elena che fa spoiler su tutto
+le note vocali di Raffaella come podcast
+Angela che prega per la compagnia, inutilmente
+Andrea che si dimentica il portafoglio dal 2019
+lo screenshot di Gaia pronto per ogni occasione
+il passato oscuro di Svale prima dei giochi
+le storie Instagram di Gabriele che nessuno guarda
+il cane di Luna, più simpatico di Luna
+Sara al volante, pericolo pubblico
+la cucina di Christian, arma batteriologica
+il compleanno di Alceste dimenticato da tutti
+il bagno di Giulia con trecento creme
+la pazienza di Elena finita nel 2021
+la pizza da dividere in dodici
+il funerale di Svale col QR
+la bara di Alceste con il Wi-Fi
+la lapide di Gabriele con scritto "ultimo spritz"
+le ceneri di Christian nella moka
+Raffaella che risorge solo per avere ragione
+il necrologio di Andrea scritto da ChatGPT
+Angela all'inferno che fa la rappresentante
+il fantasma di Gaia che riordina la chat
+la veglia funebre di Luna con l'oroscopo
+Sara in ritardo anche al proprio funerale
+Elena che risponde ai messaggi dall'aldilà
+Giulia che fa la storia Instagram dalla bara
+l'eredità di Svale: diciassette giochi incompiuti
+la tomba di Andrea pagata da Christian
+il loculo condiviso di Sara e Luna
+il diavolo che chiede ad Alceste di tacere
+il patto col diavolo firmato da Gaia
+la seduta spiritica per richiamare Gabriele
+il prete che sbaglia il nome di Raffaella
+la vedova allegra di Christian
+il testamento di Angela, quaranta pagine di rancore
+il cimitero dove riposa la dignità di Andrea
+il corteo funebre organizzato da Gaia su Excel
+la cremazione di Elena con lo spoiler finale
+il santino di Svale con la foto brutta
+la messa per Luna col karaoke
+la bara di Giulia con lo specchio
+il discorso funebre di Alceste di due ore
+l'anima di Sara venduta su Vinted
+l'aldilà di Gabriele, uno spritz infinito
+un tramonto al Calmo pagato quanto un mutuo
+la fila all'ingresso del Janus
+il buttafuori del Janus che ci odia
+una serata da Redaca, per penitenza
+Redaca come punizione per chi perde
+la prenotazione da Redaca fatta per sbaglio
+Andrea che propone Redaca, di nuovo
+lo spritz del Calmo diviso in dodici
+il ritorno da Giovinazzo alle cinque
+Svale che fa le storie al Calmo
+Sara che arriva al Janus a chiusura
+il tavolo al Calmo prenotato da Gaia
+il dopo Janus con il panzerotto
+il funerale di Alceste celebrato da Redaca
+`),
 classico: L(`
 una lenta e dolorosa presa di coscienza
 il mutuo trentennale

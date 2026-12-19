@@ -9,7 +9,7 @@ const rnd = n => { const a = new Uint32Array(1), lim = Math.floor(0x100000000 / 
 const shuf = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a };
 const sid = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); return a[0].toString(36) + a[1].toString(36) };
 
-const DEFSET = {packs: ['classico', 'piccante', 'hard', 'storia', 'meme', 'funerale', 'natale', 'sud', 'assurdo', 'gruppo'], goal: 7, rounds: 0, devil: true, timer: 0, swap: 1, jolly: true};
+const DEFSET = {packs: ['compagnia', 'classico', 'piccante', 'hard', 'storia', 'meme', 'funerale', 'natale', 'sud', 'assurdo', 'gruppo'], goal: 7, rounds: 0, devil: true, timer: 0, swap: 1, jolly: true};
 
 /* ---------- frasi: domanda + risposte, con le risposte evidenziate ---------- */
 const cap = s => s ? s.charAt(0).toLocaleUpperCase('it') + s.slice(1) : s;
