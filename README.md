@@ -17,7 +17,7 @@ Il gioco di carte per adulti a frasi da completare, **humor nero al 95%**. Ognun
 | `design.css`, `ui.js` | il design system preso da Mr. Svale (vedi `DESIGN.md`) |
 | `sync.js` | sincronizzazione MQTT (3 broker, retained QoS1, Last Will, stanza segreta) + cifratura WebCrypto |
 | `engine.js` | le regole, separate dalla grafica |
-| `cards.js` | **le carte**: una per riga, facili da modificare (440 domande, 1654 risposte) |
+| `cards.js` | **le carte**: una per riga, facili da modificare (441 domande, 1663 risposte) |
 | `tools/check_cards.js` | `node tools/check_cards.js` controlla numeri, doppioni e lunghezze |
 | `sw.js`, `manifest.webmanifest` | app installabile e apertura offline |
 

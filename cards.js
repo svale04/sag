@@ -50,10 +50,11 @@ Elena ha scritto nel testamento: "A Luna lascio ____."
 Il fantasma di Alceste perseguita ancora ____.
 Gaia ha venduto l'anima al diavolo in cambio di ____.
 Sabato sera al Calmo, Gabriele ha incontrato ____.
-Al Janus la compagnia è stata cacciata per colpa di ____.
+Al Ianus la compagnia è stata cacciata per colpa di ____.
 L'unico motivo per cui qualcuno va ancora da Redaca: ____.
 Il nuovo cocktail del Calmo si chiama ____.
-Prima il Calmo, poi il Janus, poi ____: la serata perfetta secondo Christian.
+Prima il Calmo, poi il Ianus, poi ____: la serata perfetta secondo Christian.
+La serata al Ianus è finita con ____.
 `),
 classico: L(`
 Al mio funerale voglio solo ____.
@@ -522,7 +523,7 @@ la grigliata di Gabriele con la carne bruciata
 il segreto di Sara che sanno tutti
 la cotta segreta di Luna, nota a tutti
 la crisi di mezza età anticipata di Christian
-Giulia che si perde nel bagno del Janus
+Giulia che si perde nel bagno del Ianus
 il tatuaggio di Elena di cui si pente
 la suocera di Angela
 il cugino di Andrea, sempre lui
@@ -602,8 +603,8 @@ il discorso funebre di Alceste di due ore
 l'anima di Sara venduta su Vinted
 l'aldilà di Gabriele, uno spritz infinito
 un tramonto al Calmo pagato quanto un mutuo
-la fila all'ingresso del Janus
-il buttafuori del Janus che ci odia
+la fila all'ingresso del Ianus
+il buttafuori del Ianus che ci odia
 una serata da Redaca, per penitenza
 Redaca come punizione per chi perde
 la prenotazione da Redaca fatta per sbaglio
@@ -611,10 +612,19 @@ Andrea che propone Redaca, di nuovo
 lo spritz del Calmo diviso in dodici
 il ritorno da Giovinazzo alle cinque
 Svale che fa le storie al Calmo
-Sara che arriva al Janus a chiusura
+Sara che arriva al Ianus a chiusura
 il tavolo al Calmo prenotato da Gaia
-il dopo Janus con il panzerotto
+il dopo Ianus con il panzerotto
 il funerale di Alceste celebrato da Redaca
+l'aperitivo al Calmo che diventa colazione
+il parcheggio impossibile del Calmo
+la fila per entrare al Ianus
+il buttafuori del Ianus che ci ricorda tutti
+Redaca, sempre lui, purtroppo
+la serata da Redaca che nessuno ricorda
+il cocktail da Redaca che sa di rimpianto
+il dopo-Ianus col panzerotto
+il tavolo prenotato da Redaca per pietà
 `),
 classico: L(`
 una lenta e dolorosa presa di coscienza
