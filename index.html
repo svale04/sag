@@ -214,7 +214,7 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.9";
+const VERSION = "2026.12.19.9b";
 const CACHE = "sah-v2";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
@@ -332,7 +332,7 @@ async function playerMsg(id, ob){
   if (ob.p && ob.p[ME.pid] && hostKey) { try { priv = await Box.open(await hostKey, ob.p[ME.pid]) } catch (e) {} }
   if (ob.s < lastHS) return;
   V.pub = ob.st; V.recvAt = nowMs(); if (priv) V.priv = priv; else if (!ob.st || !ob.st.ps.some(p => p.id === ME.pid)) V.priv = null;
-  if (ob.v && ob.v > VERSION) UI.showUpdate(CACHE, CORE);
+  if (ob.v && ob.v !== VERSION && String(ob.v).localeCompare(VERSION, 'en', {numeric: true}) > 0) UI.showUpdate(CACHE, CORE);
   if (V.leaving && !ME.q.length) return finishLeave();
   render();
 }
@@ -393,7 +393,7 @@ function vHome(){
     <div class="hometop"><button class="iconbtn" id="hSet" aria-label="Opzioni">⚙️</button></div>
     <div class="kicker">Il gioco di</div>
     <h1 class="title" aria-label="Svale Against Humanity"><span class="ransom t1" aria-hidden="true">${letters('SVALE', {0: HALO, 4: HORNS})}</span><span class="ransom t2" aria-hidden="true">${letters('AGAINST')}</span><span class="ransom t3" aria-hidden="true">${letters('HUMANITY')}</span></h1>
-    <p class="tag">Frasi da completare, humor nero al 95%. Ognuno gioca dal suo telefono.</p>
+    <p class="tag">Il gioco che ti costa amici, dignità e il posto in paradiso.</p>
     ${faces()}
     <div class="foot">
       ${room ? `<button class="btn pri big" id="hJoin">Entra 😈</button>` : ''}
@@ -401,7 +401,7 @@ function vHome(){
       ${!room && last && LS.get('me.' + last, null) ? `<button class="btn big" id="hBack">Rientra nella partita</button>` : ''}
       <button class="btn ${room || (hs && hs.G) ? '' : 'pri'} big" id="hNew">${hs && hs.G ? 'Crea una stanza nuova' : 'Crea stanza'}</button>
       <div class="links"><button class="linky" id="hHow">Come si gioca?</button><button class="linky" id="hTV">📺 Schermo grande</button></div>
-      <small class="ver">Gioco per adulti · humor nero · 18+ · v${VERSION}</small></div></section>`;
+      <small class="ver">18+ · senza filtri · v${VERSION}</small></div></section>`;
   $('#hSet').onclick = optSheet; $('#hHow').onclick = howTo; $('#hTV').onclick = () => { location.hash = '#tv'; tvStart(null) };
   const gate = fn => () => { UI.ac(); if (LS.get('adult', false)) return fn(); ageGate(fn) };
   if (room) $('#hJoin').onclick = gate(() => LS.get('me.' + room, null) ? playerStart(room, null) : idSheet('Entra nella stanza', id => playerStart(room, id)));
@@ -411,8 +411,8 @@ function vHome(){
   setTimeout(() => UI.checkVersion(VERSION, CACHE, CORE), 1500);
   if (!LS.get('adult', false)) setTimeout(() => !sheetOpen() && ageGate(null), 300);
 }
-function ageGate(then){ openSheet(`<div class="gatep"><div class="b18">18+</div><h3>Gioco per adulti</h3><p><b>Humor nero al 95%.</b> Morte, funerali, parenti terribili, inferno e sfighe di ogni tipo. Cattivo con le situazioni, mai con le persone.</p><p><small>Si gioca tra adulti consenzienti e con un minimo di pelo sullo stomaco.</small></p></div>
-  <div class="acts"><button class="btn" id="agNo">Non fa per me</button><button class="btn pri" id="agOk">Ho 18 anni, entro 😈</button></div>`, sh => {
+function ageGate(then){ openSheet(`<div class="gatep"><div class="b18">18+</div><h3>Solo per anime già dannate</h3><p><b>Nessuno ne esce pulito.</b> Morte, sesso, parenti, dittatori e la compagnia al completo, senza filtri.</p><p><small>Se ti offendi facilmente, chiudi ora. Altrimenti, benvenuto all'inferno.</small></p></div>
+  <div class="acts"><button class="btn" id="agNo">Torno a messa 😇</button><button class="btn pri" id="agOk">Ho 18 anni, entro 😈</button></div>`, sh => {
     sh.querySelector('#agOk').onclick = () => { LS.set('adult', true); closeSheet(); SFX.laugh(); then && then() };
     sh.querySelector('#agNo').onclick = () => { closeSheet(); toast('Saggia scelta. Torna quando ti senti più cattivo 😇') } }) }
 function idSheet(title, done){
