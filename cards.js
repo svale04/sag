@@ -6,7 +6,7 @@
 (function(){
 const L = s => s.split("\n").map(x => x.trim()).filter(Boolean);
 window.SAH_CARDS = {
-packs: [{id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
+packs: [{id: "classico", e: "💀", n: "Classico nero"}, {id: "piccante", e: "🔞", n: "Senza vergogna"}, {id: "hard", e: "🍆", n: "Hard, vietato ai preti"}, {id: "storia", e: "🪖", n: "Storia nera"}, {id: "meme", e: "📱", n: "Brainrot e OnlyFans"}, {id: "funerale", e: "⚰️", n: "Funerale di famiglia"}, {id: "natale", e: "🎄", n: "Natale maledetto"}, {id: "sud", e: "🌊", n: "Sud senza pietà"}, {id: "assurdo", e: "🤯", n: "Assurdo"}],
 q: {
 classico: L(`
 Al mio funerale voglio solo ____.
@@ -152,6 +152,38 @@ Mi eccito pensando a ____, ma mi spengo davanti a ____.
 Il film a luci rosse italiano: trama di ____, finale con ____.
 Ho perso la verginità tra ____ e ____.
 `),
+hard: L(`
+Il mio partner mi ha chiesto di provare ____. Abbiamo chiamato un idraulico.
+La mia categoria preferita su un sito porno: ____.
+Il segreto per un rapporto orale da dieci e lode: ____.
+Il mio vicino ha la stanza dei giochi piena di ____.
+Durante l'orgia del condominio qualcuno ha portato ____.
+Il nuovo giocattolo anale più venduto si chiama ____.
+La cosa più strana che ho infilato in camera da letto: ____.
+Il mio ex aveva un feticcio per ____.
+Il motivo per cui mi hanno cacciato dal club privé: ____.
+Il porno più cercato in Puglia: "____ alla barese".
+Il preliminare definitivo: ____.
+La mia prima volta è durata quanto ____.
+Il sexy shop ha esaurito ____. Grazie, zio.
+La cosa che urlo durante l'orgasmo: "____!"
+Il nome d'arte del mio cugino attore porno: ____.
+Nel cassetto della mamma ho trovato ____. Non dormo più.
+Il manuale del sesso tantrico consiglia ____.
+Scambismo, regola numero uno: mai portare ____.
+La posizione più pericolosa del Kamasutra: ____.
+Mi hanno chiesto di fare sesso a tre. Il terzo era ____.
+Cosa c'è sul set di un film porno a basso costo? ____.
+Il mio safeword è saltato quando è arrivato ____.
+La recensione a una stella del mio partner: "____".
+Ho finito il lubrificante e ho usato ____.
+Il nuovo servizio del motel: camera, colazione e ____.
+Prima ____, poi ____: la sveltina perfetta.
+Nel mio porno preferito c'è sempre ____ con ____.
+Lui portava ____, lei portava ____. Nessuno ha portato i preservativi.
+A letto sono come ____: veloce, rumoroso e ____.
+Il dildo della zia ha tre velocità: ____, ____ e il Giudizio Universale.
+`),
 storia: L(`
 Mussolini faceva arrivare i treni in orario grazie a ____.
 La vera causa della caduta dell'Impero Romano: ____.
@@ -193,6 +225,43 @@ Prima di Waterloo, Napoleone ha mangiato ____ e bevuto ____.
 Roma non fu fondata da Romolo e Remo, ma da ____ e ____.
 Il Duce ha bonificato l'Agro Pontino e ____, ma non ____.
 Marx aveva ragione su ____ e torto su ____.
+`),
+meme: L(`
+Il mio OnlyFans ha un solo abbonato: ____.
+Il contenuto esclusivo più pagato del mio OnlyFans: ____.
+Nel 2026 per diventare virale basta ____.
+Il nuovo trend di TikTok: filmarsi mentre ____.
+Il mio algoritmo di TikTok è convinto che io ami ____.
+Ho chiesto a ChatGPT come salvare il mio matrimonio. Risposta: "____."
+Il nuovo personaggio dell'Italian Brainrot è ____.
+La mia aura è scesa a zero quando ____.
+Il mio psicologo dice che sono delulu per colpa di ____.
+La red flag che ignoro sempre: ____.
+Il mio ex mi ha ghostato. L'ultimo messaggio era: "____".
+Nella foto profilo di Tinder ho messo ____.
+Il nonno ha scoperto i social e ora pubblica ____.
+La storia Instagram che ho cancellato dopo tre secondi: ____.
+L'influencer ha chiesto scusa piangendo per ____.
+Il "Get Ready With Me" di un becchino: ____.
+La nuova sfida virale: mangiare ____ in diretta.
+Il codice sconto più triste del mondo: "____".
+"Il 2026 è il nuovo 2016": ho ripubblicato una mia foto con ____.
+Il mio vocale da sette minuti parlava di ____.
+L'intelligenza artificiale ha generato una foto di me con ____.
+Su Vinted ho venduto ____ a un tizio molto inquietante.
+La mia situationship è finita per colpa di ____.
+Ho perso tutti i follower dopo aver pubblicato ____.
+Il palinsesto del podcast di mio cugino: ____.
+L'abbonamento premium all'aldilà include ____.
+Il contenuto che OnlyFans ha rifiutato: ____.
+Il mio sponsor su Instagram è ____.
+Dopo la palestra ho fatto il fit check con ____.
+La bio di Instagram della nonna: "____".
+OnlyFans: ____ in vendita a 9,99 al mese, ____ come extra.
+Il mio feed: metà ____, metà ____.
+Prima era ____, ora fa contenuti su ____.
+L'algoritmo mi propone solo ____ e ____.
+L'influencer di provincia sponsorizza ____ e ____.
 `),
 funerale: L(`
 Il necrologio diceva: "Ci ha lasciati serenamente, circondato da ____."
@@ -923,6 +992,128 @@ le lenzuola macchiate di sugo
 la muta da sub in camera da letto
 la bambola gonfiabile del vicino scoppiata
 `),
+hard: L(`
+un dildo a doppia punta
+un plug anale con il campanellino
+un pompino in autostrada
+un trio col prete e la perpetua
+un'orgia di condominio con il verbale
+il sesso anale senza preavviso
+un vibratore in modalità terremoto
+le manette e la chiave persa
+un frustino da fantino in camera
+un succhiotto sull'interno coscia
+le palle cinesi della nonna
+il sesso orale con la dentiera
+un'eiaculazione precoce da record mondiale
+una sega in tangenziale
+un cunnilingus con la barba di tre giorni
+la posizione della carriola con la sciatica
+il sessantanove in campeggio
+un dito nel posto inaspettato
+una sveltina nel bagno dell'Autogrill
+lo strap-on della vicina
+il porno amatoriale girato col Nokia
+la crema alla vaselina del nonno
+un preservativo gigante e una delusione
+la lingerie commestibile alla mortadella
+lo scambio di coppia al circolo bocce
+un'erezione di quattro ore e un'ambulanza
+il punto G mai trovato
+il gemito finto da Oscar
+la dominatrice in pensione del paese
+le corde da bondage comprate in ferramenta
+un massaggio prostatico improvvisato
+il sesso telefonico con il call center
+i film porno della videoteca del 1997
+un pornoattore con il mal di schiena
+la frusta di cuoio e il gatto spaventato
+la ball gag con il sapore di menta
+un dildo dimenticato al controllo aeroporto
+un bukkake di crema pasticcera
+il sesso in ascensore che si blocca
+un rapporto orale durante la partita
+il kit sadomaso di Temu
+le mollette per capezzoli in legno
+un fisting di cui nessuno parla più
+la gola profonda, ma col singhiozzo
+il pacco gonfiato con un calzino
+le palline anali in fila indiana
+un'orgia vichinga in sauna
+un ménage à trois con la cuoca
+la pecorina al freddo
+le mutande senza cavallo della zia
+il preservativo alla fragola scaduto
+una notte da porca nel camper
+il porno con i nani da giardino
+il dildo a forma di peperoncino
+un orgasmo durante il TG
+il cazzo di gomma sul cruscotto
+il sesso all'aperto con le zanzare
+una bambola gonfiabile con la bocca a O
+lo sperma sul divano della suocera
+una seduta di squirting andata malissimo
+il latex che fa le bolle
+la lingua instancabile del sommelier
+il sesso con la luce accesa, purtroppo
+un'eiaculazione che ha colpito il lampadario
+il pene piegato a sinistra
+le tette rifatte che non si muovono
+il culo d'acciaio del personal trainer
+la sborrata in faccia al momento sbagliato
+il cassetto dei dildo in ordine alfabetico
+il preservativo infilato al contrario
+le mestruazioni sul lenzuolo buono
+il cuckold del piano terra
+la masturbazione reciproca in videochiamata
+il pompino con il gelato
+il ditalino sotto il tavolo del pranzo
+il porno in 4K che non volevi vedere
+il glory hole del bagno della stazione
+il sexy shop aperto ventiquattro ore
+la doppia penetrazione da manuale di ingegneria
+un succhiotto sul culo
+il latte condensato usato come lubrificante
+le orecchie da coniglietta di Playboy
+il vibratore che suona l'inno nazionale
+l'orgasmo multiplo della vicina
+il tanga infilato fino all'anima
+il sesso di gruppo in crociera
+la passera depilata male
+lo spogliarello finito in ortopedia
+il pisello che si ritira al freddo
+il film porno doppiato in napoletano
+la scopata nel confessionale
+il sesso sul cofano ancora caldo
+il dildo sciolto in lavastoviglie
+un'eiaculazione nell'acqua santa
+i peli del culo nel lavandino
+il viagra mescolato al caffè della moka
+il bondage con il nastro americano
+il pene da sette centimetri e tanto amore
+il cunnilingus a lume di candela
+la pecorina sul tapis roulant
+il ciuccio per adulti
+un porno con il prete e la sacrestana
+la masturbazione compulsiva sotto la doccia
+il sesso con la maschera di Carnevale
+le tette che escono dal vestito da sposa
+il preservativo riciclato
+la palla di pelo dopo il cunnilingus
+le dita che sanno di aglio
+la sveltina prima della messa
+il corso di pompini per principianti
+il pene incastrato nella cerniera
+il plug a forma di cuore
+le cosce che stritolano
+un video hard finito sul gruppo del calcetto
+le mutande appese al lampadario
+lo squirting sulla tovaglia buona
+l'amplesso con le calze di lana
+l'orgia degli scambisti con il buffet
+il dildo col telecomando perso nel divano
+il Kamasutra in versione CrossFit
+`),
 storia: L(`
 i baffi di Hitler
 la pelata lucida del Duce
@@ -1099,6 +1290,158 @@ il Grande Timoniere in pedalò
 Mao in costume da bagno nello Yangtze
 la Rivoluzione d'Ottobre a novembre
 Lenin in un barattolo di formaldeide
+`),
+meme: L(`
+l'OnlyFans pagato con la carta di papà
+un OnlyFans di piedi con i calli
+lo zio che si abbona per sbaglio
+la nonna su OnlyFans che lavora a maglia
+i contenuti esclusivi del mio gatto
+un OnlyFans di sole ascelle
+le foto dei piedi pagate in Bitcoin
+un video "spicy" che era una ricetta piccante
+il fidanzato che fa da cameraman
+il codice sconto per i vedovi
+un abbonato fedele dal carcere
+il commercialista che chiede le fatture di OnlyFans
+il partita IVA dell'amore
+Tralalero Tralala con le scarpe da ginnastica
+Bombardiro Crocodilo sopra casa mia
+Tung Tung Tung Sahur con la mazza
+un nuovo personaggio brainrot generato da mia zia
+lo Skibidiboppi dello zio ubriaco
+la mia aura sotto zero
+un'aura da mille punti persa in un secondo
+il rizz di un sacerdote anziano
+essere delulu ma con convinzione
+un NPC che si crede protagonista
+la mascella da sigma dopo l'anestesia
+il mewing durante il funerale
+il trend del balletto in terapia intensiva
+la red flag rossa come il pomodoro
+un ghosting durato sette anni
+una situationship con la collega del piano sopra
+il love bombing della suocera
+un vocale di sette minuti senza punti
+la spunta blu a pagamento
+il like messo per sbaglio alle tre
+la storia Instagram vista dall'ex
+il profilo finto per spiare il cugino
+la foto del 2016 con il filtro cane
+il ritorno dei leggings fluo
+le labbra a papera nel 2026
+il filtro bellezza che ti trasforma in patata
+il GRWM per andare al commissariato
+un fit check all'obitorio
+la routine mattutina delle cinque di mattina
+un unboxing di una bara
+la diretta TikTok dal pronto soccorso
+un podcast su tutto e niente
+il podcast di mio cugino con tre ascoltatori
+un corso online per diventare ricchi
+il guru delle criptovalute in Lamborghini a noleggio
+la truffa del trading online
+il codice sconto "LUTTO10"
+il pacco di Shein con le formiche
+il cioccolato di Dubai alla mortadella
+un Labubu tarocco che ti guarda storto
+il padel come religione
+il monopattino elettrico in tangenziale
+il latte d'avena nel caffè della nonna
+la challenge del peperoncino più forte del mondo
+una diretta di cucina con incendio
+l'intelligenza artificiale che sbaglia le dita
+ChatGPT come consulente matrimoniale
+lo zio senza pancia generato dall'IA
+il deepfake del parroco che balla
+un messaggio scritto da ChatGPT per lasciare qualcuno
+il mio clone digitale più simpatico di me
+lo smartwatch che chiama l'ambulanza da solo
+il gruppo WhatsApp "Mamme scatenate"
+lo sticker WhatsApp con la faccia del nonno
+il buongiornissimo con il caffè glitterato
+la catena di Sant'Antonio su Facebook
+il commento della zia sotto ogni post
+i boomer contro la generazione Z
+un tutorial di trucco per la cresima
+la foto del piatto prima di mangiare
+lo story time sull'ex tossico
+l'ennesimo rinvio di GTA 6
+i regali di Amazon pagati a rate
+le recensioni a una stella del cimitero
+un influencer che sponsorizza un'agenzia funebre
+lo spritz come gruppo sanguigno
+il bar fallito per colpa di Glovo
+il rider che si mangia le patatine
+un ordine di Glovo alle quattro di notte
+il Wi-Fi gratuito del cimitero
+il "festino" del vicino alle due di notte
+un balletto virale in sala parto
+la fidanzata virtuale con l'abbonamento mensile
+il tizio di Tinder col pesce in mano
+il bio di Tinder "cerco solo cose serie"
+il match con l'ex del migliore amico
+l'appuntamento al buio con un profilo finto
+l'algoritmo che sa che sono triste
+la notifica del tempo di schermo
+otto ore di reel al giorno
+il pollice infiammato dallo scroll
+la dopamina del lunedì mattina
+il detox digitale durato quaranta minuti
+il telefono caduto nel water durante la diretta
+la diretta Instagram dal funerale
+il like ai post del defunto
+un RIP con tre emoji che ridono
+il profilo Facebook del nonno ancora attivo
+la memoria di Facebook di dieci anni fa
+il compleanno ricordato da LinkedIn
+il post motivazionale su LinkedIn dopo il licenziamento
+il personal brand del nulla
+il coach di vita disoccupato
+la manifestazione dell'universo via TikTok
+la legge dell'attrazione che attira solo bollette
+il cristallo energetico comprato su Temu
+il segno zodiacale come giustificazione
+Mercurio retrogrado come scusa universale
+lo psicologo trovato su Instagram
+la terapia fatta nei commenti
+il gaslighting della lavatrice
+il cringe di rivedere le proprie storie
+la cartella "nascosti" della galleria
+lo screenshot mandato alla persona sbagliata
+il vocale mandato al gruppo sbagliato
+il gruppo della classe dopo vent'anni
+la challenge del ghiaccio, versione 2026
+il lievito madre adottato in lockdown
+la tazza di Starbucks con il nome sbagliato
+la bolletta della luce del server di OnlyFans
+il fotografo di matrimonio che fa reel
+il reel della sposa che piange col filtro
+il prete con il profilo TikTok
+la suora streamer su Twitch
+il santino in formato meme
+la processione in diretta Instagram
+un ritardo di Trenitalia diventato meme
+l'emoji che piange dal ridere, da boomer
+la generazione Alpha che non conosce i CD
+il nonno che usa i vocali come walkie-talkie
+la mamma che risponde "ok" con il punto
+il gruppo famiglia che manda video di gattini
+il cuginetto che ti batte a Fortnite
+la crisi esistenziale su Reddit alle quattro
+il fit check della nonna alla messa
+la sigaretta elettronica al gusto anguria
+il like dell'ex sulla foto del 2016
+il tradimento scoperto dalla posizione condivisa
+la posizione condivisa con la suocera
+la password del Wi-Fi come prova d'amore
+il "visualizzato alle 3:47"
+la chiamata persa del capo alle 23
+lo smart working dal letto in mutande
+la telecamera accesa per sbaglio su Teams
+il microfono acceso durante la lite
+il filtro "patata" attivo durante la call
+la carriera da influencer del criceto
 `),
 funerale: L(`
 la vedova che controlla il telefono del morto

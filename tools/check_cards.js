@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const src = fs.readFileSync(path.join(__dirname, '..', 'cards.js'), 'utf8');
 const ctx = {window: {}}; vm.runInNewContext(src, ctx);
 const C = ctx.window.SAH_CARDS, err = [], words = s => s.trim().split(/\s+/).length, norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
-const WANT = {q: 330, q2: 53, a: 1240};
+const WANT = {q: 395, q2: 63, a: 1510};
 let nq = 0, nq2 = 0, na = 0; const seen = new Map();
 for (const p of C.packs) {
   const q = C.q[p.id] || [], a = C.a[p.id] || [];
