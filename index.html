@@ -214,7 +214,7 @@ body.tv #app{max-width:none}
 <script src="cards.js"></script>
 <script>
 {
-const VERSION = "2026.12.19.9b";
+const VERSION = "2026.12.19.9c";
 const CACHE = "sah-v2";
 const CORE = ["./", "index.html", "design.css", "ui.js", "sync.js", "engine.js", "cards.js", "mqtt.min.js", "qrcode.min.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const {$, esc, LS, rint, pick, uid, S, SFX, vibrate, toast, confetti, overlay, openSheet, closeSheet, sheetOpen, ask, optSheet, wake, holdCard, EMO, one, isEmoji} = UI;
@@ -393,7 +393,7 @@ function vHome(){
     <div class="hometop"><button class="iconbtn" id="hSet" aria-label="Opzioni">⚙️</button></div>
     <div class="kicker">Il gioco di</div>
     <h1 class="title" aria-label="Svale Against Humanity"><span class="ransom t1" aria-hidden="true">${letters('SVALE', {0: HALO, 4: HORNS})}</span><span class="ransom t2" aria-hidden="true">${letters('AGAINST')}</span><span class="ransom t3" aria-hidden="true">${letters('HUMANITY')}</span></h1>
-    <p class="tag">Il gioco che ti costa amici, dignità e il posto in paradiso.</p>
+    <p class="tag">Il gioco che ti costa amici, dignità e un tavolo prenotato da Redaca.</p>
     ${faces()}
     <div class="foot">
       ${room ? `<button class="btn pri big" id="hJoin">Entra 😈</button>` : ''}
